@@ -1,0 +1,172 @@
+    # ---- волосы / головные уборы (лицо: глаза на hy+5, рот на hy+9 — не перекрываем)
+    st = cfg["style"]
+    if st == "cap":
+        capc = cfg["cap"] + (255,)
+        capd = cfg["cap_d"] + (255,)
+        if direction == "up":
+            outlined(d, 9, hy - 2, 14, 8, capc, INK)
+            R(d, 10, hy + 4, 12, 2, capd)
+        elif direction == "left":
+            outlined(d, 9, hy - 2, 14, 7, capc, INK)
+            outlined(d, 3, hy + 3, 9, 3, capd, INK)
+        elif direction == "right":
+            outlined(d, 9, hy - 2, 14, 7, capc, INK)
+            outlined(d, 20, hy + 3, 9, 3, capd, INK)
+        else:
+            outlined(d, 9, hy - 2, 14, 8, capc, INK)
+            outlined(d, 8, hy + 3, 16, 3, capd, INK)
+            R(d, 11, hy, 4, 1, rgb(capc, 1.28))
+            R(d, 15, hy + 4, 2, 2, acc)
+        if direction in ("down", "left"):
+            R(d, 9, hy + 5, 2, 4, hair)
+        if direction in ("down", "right"):
+            R(d, 21, hy + 5, 2, 4, hair)
+    elif st == "kerchief":
+        kc = cfg["kerchief"] + (255,)
+        kd = cfg["kerchief_d"] + (255,)
+        if direction == "up":
+            outlined(d, 8, hy - 3, 16, 15, kc, INK)
+            R(d, 9, hy - 1, 7, 5, rgb(kc, 1.16))
+            outlined(d, 12, hy + 9, 8, 6, kd, INK)
+        elif direction == "left":
+            outlined(d, 8, hy - 3, 15, 10, kc, INK)
+            R(d, 9, hy - 1, 6, 4, rgb(kc, 1.16))
+            outlined(d, 19, hy + 4, 7, 7, kd, INK)
+            R(d, 11, hy + 5, 7, 4, skin)
+        elif direction == "right":
+            outlined(d, 9, hy - 3, 15, 10, kc, INK)
+            R(d, 14, hy - 1, 6, 4, rgb(kc, 1.16))
+            outlined(d, 6, hy + 4, 7, 7, kd, INK)
+            R(d, 14, hy + 5, 7, 4, skin)
+        else:
+            outlined(d, 8, hy - 3, 16, 8, kc, INK)
+            outlined(d, 7, hy + 3, 4, 8, kc, INK)
+            outlined(d, 21, hy + 3, 4, 8, kc, INK)
+            R(d, 10, hy - 2, 7, 2, rgb(kc, 1.2))
+            R(d, 21, hy + 11, 4, 5, kd)
+            R(d, 10, hy + 2, 12, 2, rgb(kc, 0.86))
+    elif st == "bun":
+        if direction == "up":
+            outlined(d, 9, hy - 1, 14, 13, hair, INK)
+            outlined(d, 13, hy - 7, 7, 7, hair, INK)
+            R(d, 14, hy - 6, 3, 4, hair_hi)
+        elif direction == "left":
+            outlined(d, 10, hy - 1, 13, 7, hair, INK)
+            outlined(d, 17, hy - 7, 7, 7, hair, INK)
+            R(d, 11, hy, 7, 2, hair_hi)
+            R(d, 19, hy + 4, 4, 7, hair)
+        elif direction == "right":
+            outlined(d, 9, hy - 1, 13, 7, hair, INK)
+            outlined(d, 6, hy - 7, 7, 7, hair, INK)
+            R(d, 13, hy, 7, 2, hair_hi)
+            R(d, 7, hy + 4, 4, 7, hair)
+        else:
+            outlined(d, 9, hy - 1, 14, 5, hair, INK)
+            R(d, 10, hy, 5, 2, hair_hi)
+            R(d, 9, hy + 3, 2, 6, hair)
+            R(d, 21, hy + 3, 2, 6, hair)
+            outlined(d, 13, hy - 6, 7, 6, hair, INK)
+            R(d, 14, hy - 5, 3, 3, hair_hi)
+    elif st == "pony":
+        if direction == "up":
+            outlined(d, 9, hy - 1, 14, 13, hair, INK)
+            R(d, 10, hy + 1, 7, 3, hair_hi)
+        elif direction == "left":
+            outlined(d, 9, hy - 1, 14, 6, hair, INK)
+            R(d, 11, hy, 8, 2, hair_hi)
+            R(d, 18, hy + 3, 4, 6, hair)
+        elif direction == "right":
+            outlined(d, 9, hy - 1, 14, 6, hair, INK)
+            R(d, 12, hy, 8, 2, hair_hi)
+            R(d, 10, hy + 3, 4, 6, hair)
+        else:
+            outlined(d, 9, hy - 1, 14, 5, hair, INK)
+            R(d, 10, hy, 7, 2, hair_hi)
+            R(d, 9, hy + 3, 2, 7, hair)
+            R(d, 21, hy + 3, 2, 7, hair)
+            R(d, 11, hy + 3, 10, 2, hair)
+        px_ = 27 if direction != "left" else 2
+        outlined(d, px_, hy + 2, 5, 11, hair, INK)
+        R(d, px_ + (2 if direction != "left" else 2), hy + 4, 2, 7, hair_hi)
+    elif st == "bob":
+        if direction == "up":
+            outlined(d, 8, hy - 1, 16, 14, hair, INK)
+            R(d, 10, hy + 1, 8, 3, hair_hi)
+        elif direction == "left":
+            outlined(d, 8, hy - 1, 15, 6, hair, INK)
+            R(d, 9, hy, 8, 2, hair_hi)
+            outlined(d, 7, hy + 4, 4, 10, hair, INK)
+            R(d, 21, hy + 2, 3, 8, hair)
+        elif direction == "right":
+            outlined(d, 9, hy - 1, 15, 6, hair, INK)
+            R(d, 13, hy, 8, 2, hair_hi)
+            outlined(d, 21, hy + 4, 4, 10, hair, INK)
+            R(d, 8, hy + 2, 3, 8, hair)
+        else:
+            outlined(d, 8, hy - 1, 16, 5, hair, INK)
+            R(d, 9, hy, 8, 2, hair_hi)
+            R(d, 10, hy + 3, 12, 2, hair)
+            outlined(d, 7, hy + 4, 4, 10, hair, INK)
+            outlined(d, 21, hy + 4, 4, 10, hair, INK)
+    elif st == "bald":
+        if direction == "down":
+            R(d, 9, hy + 2, 2, 6, hair)
+            R(d, 21, hy + 2, 2, 6, hair)
+            R(d, 10, hy - 1, 12, 2, hair)
+        elif direction == "up":
+            R(d, 9, hy + 1, 2, 8, hair)
+            R(d, 21, hy + 1, 2, 8, hair)
+            R(d, 10, hy + 3, 12, 6, hair)
+        elif direction == "left":
+            R(d, 19, hy + 1, 3, 8, hair)
+            R(d, 11, hy, 7, 2, hair)
+        else:
+            R(d, 10, hy + 1, 3, 8, hair)
+            R(d, 16, hy, 7, 2, hair)
+    elif st == "slick":
+        if direction == "up":
+            outlined(d, 9, hy - 1, 14, 13, hair, INK)
+            R(d, 11, hy + 1, 8, 2, hair_hi)
+        elif direction == "left":
+            outlined(d, 9, hy - 1, 14, 6, hair, INK)
+            R(d, 11, hy, 8, 2, hair_hi)
+            R(d, 19, hy + 3, 4, 7, hair)
+        elif direction == "right":
+            outlined(d, 9, hy - 1, 14, 6, hair, INK)
+            R(d, 12, hy, 8, 2, hair_hi)
+            R(d, 9, hy + 3, 4, 7, hair)
+        else:
+            outlined(d, 9, hy - 1, 14, 5, hair, INK)
+            R(d, 10, hy, 9, 2, hair_hi)
+            R(d, 9, hy + 3, 2, 5, hair)
+            R(d, 21, hy + 3, 2, 5, hair)
+            R(d, 11, hy + 3, 8, 2, hair)
+    else:  # short / swept / messy
+        if direction == "up":
+            outlined(d, 9, hy - 1, 14, 13, hair, INK)
+            R(d, 11, hy + 1, 8, 3, hair_hi)
+        elif direction == "left":
+            outlined(d, 9, hy - 1, 14, 6, hair, INK)
+            R(d, 11, hy, 8, 2, hair_hi)
+            R(d, 19, hy + 3, 4, 6, hair)
+        elif direction == "right":
+            outlined(d, 9, hy - 1, 14, 6, hair, INK)
+            R(d, 12, hy, 8, 2, hair_hi)
+            R(d, 9, hy + 3, 4, 6, hair)
+        else:
+            outlined(d, 9, hy - 1, 14, 5, hair, INK)
+            R(d, 10, hy, 7, 2, hair_hi)
+            R(d, 9, hy + 3, 2, 6, hair)
+            R(d, 21, hy + 3, 2, 6, hair)
+            if cid == "egor":
+                R(d, 11, hy + 3, 4, 3, hair)
+                R(d, 17, hy + 3, 4, 2, hair)
+                R(d, 12, hy + 1, 3, 2, hair_hi)
+                R(d, 18, hy + 2, 2, 1, hair_hi)
+            elif cid == "pavel":
+                R(d, 11, hy + 3, 10, 2, hair)
+                R(d, 12, hy + 1, 6, 2, hair_hi)
+            else:
+                R(d, 11, hy + 3, 10, 2, hair)
+                R(d, 12, hy + 1, 6, 2, hair_hi)
+    # ---- лицо (только не со спины)

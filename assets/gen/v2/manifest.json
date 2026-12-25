@@ -1,0 +1,161 @@
+{
+ "bg": {
+  "entrance": "res://assets/gen/v2/vn/bg_entrance.png",
+  "lobby": "res://assets/gen/v2/vn/bg_lobby.png",
+  "corridor": "res://assets/gen/v2/vn/bg_corridor.png",
+  "archive": "res://assets/gen/v2/vn/bg_archive.png",
+  "foyer": "res://assets/gen/v2/vn/bg_foyer.png",
+  "hall": "res://assets/gen/v2/vn/bg_hall.png",
+  "stage": "res://assets/gen/v2/vn/bg_stage.png",
+  "kitchen": "res://assets/gen/v2/vn/bg_kitchen.png",
+  "yard": "res://assets/gen/v2/vn/bg_yard.png",
+  "office": "res://assets/gen/v2/vn/bg_office.png",
+  "storage": "res://assets/gen/v2/vn/bg_storage.png",
+  "home": "res://assets/gen/v2/vn/bg_home.png",
+  "title": "res://assets/gen/v2/vn/bg_title.png"
+ },
+ "vn_chars": {
+  "egor": {
+   "neutral": "res://assets/gen/v2/vn/chars/egor_neutral.png",
+   "serious": "res://assets/gen/v2/vn/chars/egor_serious.png",
+   "soft": "res://assets/gen/v2/vn/chars/egor_soft.png"
+  },
+  "marina": {
+   "neutral": "res://assets/gen/v2/vn/chars/marina_neutral.png",
+   "serious": "res://assets/gen/v2/vn/chars/marina_serious.png",
+   "soft": "res://assets/gen/v2/vn/chars/marina_soft.png"
+  },
+  "pavel": {
+   "neutral": "res://assets/gen/v2/vn/chars/pavel_neutral.png",
+   "serious": "res://assets/gen/v2/vn/chars/pavel_serious.png",
+   "soft": "res://assets/gen/v2/vn/chars/pavel_soft.png"
+  },
+  "gushchin": {
+   "neutral": "res://assets/gen/v2/vn/chars/gushchin_neutral.png",
+   "serious": "res://assets/gen/v2/vn/chars/gushchin_serious.png",
+   "soft": "res://assets/gen/v2/vn/chars/gushchin_soft.png"
+  },
+  "tamara": {
+   "neutral": "res://assets/gen/v2/vn/chars/tamara_neutral.png",
+   "serious": "res://assets/gen/v2/vn/chars/tamara_serious.png",
+   "soft": "res://assets/gen/v2/vn/chars/tamara_soft.png"
+  },
+  "denis": {
+   "neutral": "res://assets/gen/v2/vn/chars/denis_neutral.png",
+   "serious": "res://assets/gen/v2/vn/chars/denis_serious.png",
+   "soft": "res://assets/gen/v2/vn/chars/denis_soft.png"
+  },
+  "chistov": {
+   "neutral": "res://assets/gen/v2/vn/chars/chistov_neutral.png",
+   "serious": "res://assets/gen/v2/vn/chars/chistov_serious.png",
+   "soft": "res://assets/gen/v2/vn/chars/chistov_soft.png"
+  },
+  "vorontsov": {
+   "neutral": "res://assets/gen/v2/vn/chars/vorontsov_neutral.png",
+   "serious": "res://assets/gen/v2/vn/chars/vorontsov_serious.png",
+   "soft": "res://assets/gen/v2/vn/chars/vorontsov_soft.png"
+  },
+  "alina": {
+   "neutral": "res://assets/gen/v2/vn/chars/alina_neutral.png",
+   "serious": "res://assets/gen/v2/vn/chars/alina_serious.png",
+   "soft": "res://assets/gen/v2/vn/chars/alina_soft.png"
+  },
+  "nadezhda": {
+   "neutral": "res://assets/gen/v2/vn/chars/nadezhda_neutral.png",
+   "serious": "res://assets/gen/v2/vn/chars/nadezhda_serious.png",
+   "soft": "res://assets/gen/v2/vn/chars/nadezhda_soft.png"
+  },
+  "viktor": {
+   "neutral": "res://assets/gen/v2/vn/chars/viktor_neutral.png",
+   "serious": "res://assets/gen/v2/vn/chars/viktor_serious.png",
+   "soft": "res://assets/gen/v2/vn/chars/viktor_soft.png"
+  },
+  "elena": {
+   "neutral": "res://assets/gen/v2/vn/chars/elena_neutral.png",
+   "serious": "res://assets/gen/v2/vn/chars/elena_serious.png",
+   "soft": "res://assets/gen/v2/vn/chars/elena_soft.png"
+  },
+  "lvov": {
+   "neutral": "res://assets/gen/v2/vn/chars/lvov_neutral.png",
+   "serious": "res://assets/gen/v2/vn/chars/lvov_serious.png",
+   "soft": "res://assets/gen/v2/vn/chars/lvov_soft.png"
+  }
+ },
+ "world_chars": {
+  "egor": "res://assets/gen/v2/chars/egor.png",
+  "marina": "res://assets/gen/v2/chars/marina.png",
+  "pavel": "res://assets/gen/v2/chars/pavel.png",
+  "gushchin": "res://assets/gen/v2/chars/gushchin.png",
+  "tamara": "res://assets/gen/v2/chars/tamara.png",
+  "denis": "res://assets/gen/v2/chars/denis.png",
+  "chistov": "res://assets/gen/v2/chars/chistov.png",
+  "vorontsov": "res://assets/gen/v2/chars/vorontsov.png",
+  "alina": "res://assets/gen/v2/chars/alina.png",
+  "nadezhda": "res://assets/gen/v2/chars/nadezhda.png",
+  "viktor": "res://assets/gen/v2/chars/viktor.png",
+  "elena": "res://assets/gen/v2/chars/elena.png",
+  "lvov": "res://assets/gen/v2/chars/lvov.png",
+  "nikita": "res://assets/gen/v2/chars/nikita.png",
+  "vetrov": "res://assets/gen/v2/chars/vetrov.png"
+ },
+ "portraits": {
+  "egor": "res://assets/gen/v2/portraits/egor.png",
+  "marina": "res://assets/gen/v2/portraits/marina.png",
+  "pavel": "res://assets/gen/v2/portraits/pavel.png",
+  "gushchin": "res://assets/gen/v2/portraits/gushchin.png",
+  "tamara": "res://assets/gen/v2/portraits/tamara.png",
+  "denis": "res://assets/gen/v2/portraits/denis.png",
+  "chistov": "res://assets/gen/v2/portraits/chistov.png",
+  "vorontsov": "res://assets/gen/v2/portraits/vorontsov.png",
+  "alina": "res://assets/gen/v2/portraits/alina.png",
+  "nadezhda": "res://assets/gen/v2/portraits/nadezhda.png",
+  "viktor": "res://assets/gen/v2/portraits/viktor.png",
+  "elena": "res://assets/gen/v2/portraits/elena.png",
+  "lvov": "res://assets/gen/v2/portraits/lvov.png"
+ },
+ "tiles": {
+  "tile_floor_archive": "res://assets/gen/v2/tiles/floor_archive.png",
+  "tile_floor_corridor": "res://assets/gen/v2/tiles/floor_corridor.png",
+  "tile_floor_kitchen": "res://assets/gen/v2/tiles/floor_kitchen.png",
+  "tile_floor_vestibule": "res://assets/gen/v2/tiles/floor_vestibule.png",
+  "tile_floor_lobby": "res://assets/gen/v2/tiles/floor_lobby.png",
+  "tile_floor_entrance": "res://assets/gen/v2/tiles/floor_entrance.png",
+  "tile_floor_foyer": "res://assets/gen/v2/tiles/floor_foyer.png",
+  "tile_floor_hall": "res://assets/gen/v2/tiles/floor_hall.png",
+  "tile_floor_stage": "res://assets/gen/v2/tiles/floor_stage.png",
+  "tile_floor_props": "res://assets/gen/v2/tiles/floor_props.png",
+  "tile_floor_workshop": "res://assets/gen/v2/tiles/floor_workshop.png",
+  "tile_floor_dressing": "res://assets/gen/v2/tiles/floor_dressing.png",
+  "tile_floor_tech": "res://assets/gen/v2/tiles/floor_tech.png",
+  "tile_floor_backstage": "res://assets/gen/v2/tiles/floor_backstage.png",
+  "tile_floor_worker": "res://assets/gen/v2/tiles/floor_worker.png",
+  "tile_floor_home": "res://assets/gen/v2/tiles/floor_home.png",
+  "tile_floor_canteen": "res://assets/gen/v2/tiles/floor_canteen.png",
+  "tile_floor_studio": "res://assets/gen/v2/tiles/floor_studio.png",
+  "tile_floor_storage": "res://assets/gen/v2/tiles/floor_storage.png",
+  "mat_plaster_top": "res://assets/gen/v2/tiles/mat_plaster_top.png",
+  "mat_plaster_side": "res://assets/gen/v2/tiles/mat_plaster_side.png",
+  "mat_wood_top": "res://assets/gen/v2/tiles/mat_wood_top.png",
+  "mat_wood_side": "res://assets/gen/v2/tiles/mat_wood_side.png",
+  "mat_desk_top": "res://assets/gen/v2/tiles/mat_desk_top.png",
+  "mat_desk_side": "res://assets/gen/v2/tiles/mat_desk_side.png",
+  "mat_shelf_top": "res://assets/gen/v2/tiles/mat_shelf_top.png",
+  "mat_shelf_side": "res://assets/gen/v2/tiles/mat_shelf_side.png",
+  "mat_metal_top": "res://assets/gen/v2/tiles/mat_metal_top.png",
+  "mat_metal_side": "res://assets/gen/v2/tiles/mat_metal_side.png",
+  "mat_card_top": "res://assets/gen/v2/tiles/mat_card_top.png",
+  "mat_card_side": "res://assets/gen/v2/tiles/mat_card_side.png",
+  "mat_fabric_top": "res://assets/gen/v2/tiles/mat_fabric_top.png",
+  "mat_fabric_side": "res://assets/gen/v2/tiles/mat_fabric_side.png",
+  "mat_paper_top": "res://assets/gen/v2/tiles/mat_paper_top.png",
+  "mat_paper_side": "res://assets/gen/v2/tiles/mat_paper_side.png",
+  "mat_curtain_side": "res://assets/gen/v2/tiles/mat_curtain_side.png",
+  "mat_stone_top": "res://assets/gen/v2/tiles/mat_stone_top.png",
+  "mat_stone_side": "res://assets/gen/v2/tiles/mat_stone_side.png"
+ },
+ "ui": {
+  "panel": "res://assets/gen/v2/ui/panel.png",
+  "paper": "res://assets/gen/v2/ui/paper.png",
+  "key": "res://assets/gen/v2/ui/key.png"
+ }
+}
