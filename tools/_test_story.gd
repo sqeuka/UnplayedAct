@@ -194,6 +194,12 @@ func _run() -> void:
 	var denis_pre_text: String = " ".join(PackedStringArray(denis_pre_pages))
 	check(denis_pre_text.contains("Ты помнишь, когда проверяли свет"), "предварительный вопрос Денису не предполагает прежнего заявления")
 	check(not denis_pre_text.contains("Ты говорил"), "предварительная реплика не приписывает Денису несуществующую реплику")
+	var nikita_schedule_text: String = ""
+	for item in (StoryScript.day(4).get("items", []) as Array):
+		if item is Dictionary and str((item as Dictionary).get("name", "")) == "NikitaSchedule":
+			nikita_schedule_text = " ".join(PackedStringArray((item as Dictionary).get("lines", [])))
+	check(nikita_schedule_text.contains("04–18.11") and nikita_schedule_text.contains("19.11"), "график Никиты совпадает с ноябрьской хронологией")
+	check(nikita_schedule_text.contains("Личного заявления"), "график не выдаёт отсутствие Никиты за оформленное увольнение")
 	print("== 4a. Статическая проверка остальных сцен дня 4 ==")
 	for npc_name in ["Nadezhda", "Gushchin"]:
 		var scene: Dictionary = DialoguesScript.talk_scene(4, npc_name, main._state)
