@@ -142,7 +142,7 @@ static func _pavel_d4() -> Dictionary:
 		C._opt("press", "«Ты понимал, что подписываешь чужую ложь?»", "press", "press", [C._trust("pavel", -1)], "Павел откладывает отвёртку."),
 	], {"timeout": "fact"}))
 	L.append(C._label("guilt"))
-	L.append(C._l("pavel", "soft", "Он бы не подписал. Он бы заставил перепроверить. А я подписал."))
+	L.append(C._l("pavel", "soft", "Он бы не стал править запись. Он бы заставил перепроверить. А я её изменил."))
 	L.append(C._l("egor", "neutral", "Поэтому ты и хранишь копию."))
 	L.append(C._l("pavel", "neutral", "Поэтому."))
 	L.append(C._goto("give"))
