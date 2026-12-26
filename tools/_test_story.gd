@@ -190,6 +190,11 @@ func _run() -> void:
 	var day3_intro_text: String = " ".join(PackedStringArray(_scene_texts(day3_intro)))
 	check("сначала запросим копию" in day3_intro_text.to_lower(), "Алина предлагает правильный порядок действий")
 	check(not ("сначала врач" in day3_intro_text.to_lower()), "вступление не назначает повторный осмотр")
+	var day3_flags: Array[String] = []
+	for intro_line in (day3_intro.get("lines", []) as Array):
+		if intro_line is Dictionary and str((intro_line as Dictionary).get("type", "")) == "set_flag":
+			day3_flags.append(str((intro_line as Dictionary).get("key", "")))
+	check(day3_flags.has("incident_reported") and day3_flags.has("visit_agreed"), "день 3 фиксирует происшествие и согласованный визит")
 	var tamara_day3_barks: Array[String] = CastScript.barks_for(3, "Tamara")
 	check(tamara_day3_barks.has("После осмотра — только суп."), "реплика Тамары ссылается на уже прошедший осмотр")
 	for day in range(2, 8):
