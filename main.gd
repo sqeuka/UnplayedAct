@@ -752,8 +752,11 @@ func _day_item(target: UAInteractable) -> bool:
 	if target.name == "PlayManuscript" and _day in [5, 6]:
 		_on_play_manuscript(target)
 		return true
-	if _day == 3 and target.name == "FalseLedger" and not _state.has_flag("statement_filed"):
-		_start_dialogue("", "", ["Копию ведомости выдают по заявлению. Заявление — на столе Марины, рядом."])
+	if _day == 3 and target.name == "FalseLedger" and not _state.has_flag("copy_requested"):
+		_start_dialogue("", "", ["Сначала подай запрос на копию ведомости. Бланк — на столе Марины."])
+		return true
+	if _day == 3 and target.name == "DisputeStatement" and not _state.has_evidence("INV-CLOSE-28-B"):
+		_start_dialogue("", "", ["Сначала прочитай INV-CLOSE-28-B и сравни подпись с ROOM-KEY-23. Оспаривать нужно конкретную запись, которую ты уже видел."])
 		return true
 	if _day == 6 and target.name == "VersionLog" and not _state.has_flag("statement_filed"):
 		_start_dialogue("", "", ["Выписку из журнала версий дают по зарегистрированному оспариванию. В деле его нет."])
@@ -1742,6 +1745,13 @@ func _day_talk(target: UAInteractable) -> bool:
 		return false
 	if _day == 2 and _day2_action(target):
 		return true
+	if _day == 3 and target.name == "Marina":
+		if not _state.has_evidence("INV-CLOSE-28-B"):
+			_start_dialogue("", "", ["Сначала запроси и прочитай копию INV-CLOSE-28-B. Потом можно будет говорить о подписи и остальных листах DA-07."])
+			return true
+		if not _state.has_evidence("OSPOR-25"):
+			_start_dialogue("", "", ["Сначала зарегистрируй оспаривание подписи. Я не хочу, чтобы разговор заменил официальную запись."])
+			return true
 	var talks: Dictionary = _day_data.get("talks", {})
 	if not talks.has(target.name):
 		return false
