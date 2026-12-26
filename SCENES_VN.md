@@ -721,7 +721,7 @@ evidence: INCIDENT-24
 ```text
 bg: bg_service_tambour
 time: сразу после преследования
-cast: egor center (на полу у стены); nadezhda left; gushchin right (входит → вызывает помощь)
+cast: egor center (на полу у стены); nadezhda left; gushchin right (входит → вызывает помощь); затем egor + alina (телефонный разговор)
 lines:
 Надежда Григорьевна [serious]: «Геннадий! Иди сюда. Быстро.»
 Гущин [soft]: «Ну что, лёд опять выиграл?»
