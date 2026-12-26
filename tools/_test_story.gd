@@ -431,6 +431,7 @@ func _run() -> void:
 	check(not bool(ending_report["B"]["available"]), "финал B закрыт, если показания не обезличены")
 	var saved_state = main._state
 	main._state = ending_state
+	check(main._folder_privacy_prompt().contains("только те показания, которые ты действительно собрал") and main._folder_privacy_prompt().contains("В C, D, E и секретном финале итоговая папка не передаётся"), "выбор приватности описывает только реально собранные показания и ограничивает действие выбора A/B")
 	var initial_options: Array = main._ending_options()
 	check(not initial_options.any(func(option): return str(option.get("id", "")) == "B"), "меню не предлагает B для открытой папки")
 	var e_option = initial_options.filter(func(option): return str(option.get("id", "")) == "E")
