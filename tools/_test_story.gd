@@ -372,6 +372,7 @@ func _run() -> void:
 	check(vetrov_item.get("requires_flags", []).has("vetrov_request_sent"), "ответ Ветрова появляется только после отправленного запроса")
 	check(nikita_contact_item.get("requires_evidence", "") == "NIKITA-SCHEDULE", "контакт Никиты строится на ранее найденном графике")
 	check(version_log_text.contains("25.12.2026") and version_log_text.contains("27.12.2026"), "журнал различает дату административного утверждения и регистрацию файла")
+	check(version_log_text.contains("INV-CLOSE-28-B") and version_log_text.contains("DA-07-R"), "журнал различает закрывающий лист и отдельную редакцию архива")
 	check(version_log_text.contains("Физическая передача в муниципальное хранилище ещё не состоялась"), "полный приём утверждён до фактической передачи")
 	var day7_items: Array = StoryScript.day(7).get("items", [])
 	var nikita_note: Dictionary = {}
