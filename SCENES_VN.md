@@ -1758,11 +1758,11 @@ flag: ending_seen = true
 | 1.3 Сон и утро | `bg_home_evening → bg_home_morning` | egor center; alina right | soft; close-up сообщение театра |
 | 2.1 Дорога | `bg_car_road` | egor center | neutral; close-up телефон/наледь |
 | 3.1 Вход в театр | `bg_theater_entrance` | egor center; marina right | soft; close-up дверь и пар |
-| 3.2 Собеседование | `bg_vestibule` | egor center; marina right; vorontsov left | neutral, serious; close-up «За выдуманное „знаю“ — могут», Воронцов |
+| 3.2 Собеседование | `bg_vestibule` | egor center; marina right | neutral, serious; close-up условия найма |
 | 4.1 Квитанция ROOM-KEY-23 | `bg_vestibule` | egor center; marina right | neutral; close-up квитанция |
-| 4.2 Через вестибюль и коридор | `bg_vestibule → bg_corridor` | egor center; marina right | soft; close-up дверь архивной |
-| 4.3 Архивная 5×5. Первый осмотр | `bg_archive` | egor center; marina right | neutral, serious; close-ups ST-04, 12-B, 14-A, 16-C, DA-07 |
-| 4.4 Задача на день | `bg_archive` | egor center; marina right | serious, soft; close-up ведомость |
+| 4.2 Через вестибюль и коридор | `bg_vestibule → bg_corridor` | egor center; marina right | neutral; close-up дверь архивной |
+| 4.3 Архивная 5×5. Начало смены | `bg_archive` | egor center; marina right | neutral, serious; close-ups коробок 12-B, 14-A, 16-C |
+| 4.4 Первый рабочий цикл | `bg_archive` | egor center; marina right | serious, soft; close-up ведомость |
 | 5.1 Воронцов и «плановая строка» | `bg_archive` | egor center; vorontsov left | neutral, serious; close-up строка «Лавров» |
 | 5.2 Марина о формах | `bg_archive` | egor center; marina right | soft, serious; close-up лицо Марины |
 | 5.3 Павел и пломбы | `bg_corridor` | egor left; pavel right | neutral, serious, soft; close-up 12-B/14-A |
