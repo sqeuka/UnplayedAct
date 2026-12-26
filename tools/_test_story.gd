@@ -215,6 +215,9 @@ func _run() -> void:
 		var day4_talk: Dictionary = day4_talks.get(npc_name, {})
 		check(day4_talk.get("requires_evidence", "") == "TECH-JOURNAL", npc_name + " требует технический журнал")
 		check(not (day4_talk.get("requires_pages", []) as Array).is_empty(), npc_name + " объясняет, почему нужен журнал")
+	var pavel_scene_text: String = " ".join(PackedStringArray(_scene_texts(DialoguesScript.talk_scene(4, "Pavel", state))))
+	check("А я её изменил" in pavel_scene_text, "Павел признаёт изменение записи, а не подписание акта")
+	check(not ("А я подписал" in pavel_scene_text), "сцена Павла не противоречит его отрицанию подписи")
 	for day in range(2, 8):
 		var ins: Dictionary = CinematicsScript.day_intro(day, state)
 		check(not ins.is_empty() and ins.get("lines", []).size() > 2, "вступление дня %d" % day)
