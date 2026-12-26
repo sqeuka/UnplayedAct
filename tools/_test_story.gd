@@ -158,6 +158,30 @@ func _run() -> void:
 	drain()
 	check(main._state.trust_of("tamara", 2) == t_before + 1, "повтор не изменил доверие")
 
+	print("== 4a. Статическая проверка остальных сцен дня 4 ==")
+	for npc_name in ["Nadezhda", "Gushchin"]:
+		var scene: Dictionary = DialoguesScript.talk_scene(4, npc_name, main._state)
+		check(not scene.is_empty(), "личная сцена %s дня 4 существует" % npc_name)
+		var scene_text: String = ""
+		for line in (scene.get("lines", []) as Array):
+			if line is Dictionary:
+				scene_text += str((line as Dictionary).get("text", "")) + "\\n"
+		check(scene_text.length() > 80, "сцена %s содержит диалог" % npc_name)
+		if npc_name == "Nadezhda":
+			check(scene_text.contains("Двадцать второй год"), "стаж Надежды согласован с её биографией")
+			check(scene_text.contains("Технические приложения"), "Надежда отличает акт уборки от технических документов")
+			check(not scene_text.contains("тридцать лет подписываю"), "у Надежды нет противоречивого стажа")
+		else:
+			check(scene_text.contains("Девятнадцатого октября"), "Гущин называет каноническую дату внешнего осмотра")
+			check(scene_text.contains("не его фамилия"), "Гущин отделяет запись журнала от памяти")
+	var tamara_scene: Dictionary = DialoguesScript.talk_scene(4, "Tamara", main._state)
+	var tamara_text: String = ""
+	for line in (tamara_scene.get("lines", []) as Array):
+		if line is Dictionary:
+			tamara_text += str((line as Dictionary).get("text", "")) + "\\n"
+	check(not tamara_text.contains("похудел"), "реплика Тамары не комментирует внешность")
+	check(tamara_text.contains("не обещай за Воронцова"), "Тамара не требует от Егора невозможного обещания")
+
 	print("== 5. Личная сцена Елены (день 5): выбор и улика ==")
 	main._start_day(5)
 	await process_frame
