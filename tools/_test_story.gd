@@ -197,6 +197,17 @@ func _run() -> void:
 	check(day3_flags.has("incident_reported") and day3_flags.has("visit_agreed"), "день 3 фиксирует происшествие и согласованный визит")
 	var tamara_day3_barks: Array[String] = CastScript.barks_for(3, "Tamara")
 	check(tamara_day3_barks.has("После осмотра — только суп."), "реплика Тамары ссылается на уже прошедший осмотр")
+	print("== 6б. День 4: журнал предшествует разговорам ==")
+	var day4: Dictionary = StoryScript.day(4)
+	check(StoryScript.start_minutes(4) == 10 * 60, "день 4 начинается в 10:00")
+	var day4_required: Array = day4.get("required", [])
+	for evidence_id in ["NIKITA-SCHEDULE", "TECH-JOURNAL", "DENIS-CORRECTION", "PAVEL-COPY", "GUARD-ACCESS"]:
+		check(day4_required.has(evidence_id), "день 4 требует улику " + evidence_id)
+	var day4_talks: Dictionary = day4.get("talks", {})
+	for npc_name in ["Denis", "Pavel"]:
+		var day4_talk: Dictionary = day4_talks.get(npc_name, {})
+		check(day4_talk.get("requires_evidence", "") == "TECH-JOURNAL", npc_name + " требует технический журнал")
+		check(not (day4_talk.get("requires_pages", []) as Array).is_empty(), npc_name + " объясняет, почему нужен журнал")
 	for day in range(2, 8):
 		var ins: Dictionary = CinematicsScript.day_intro(day, state)
 		check(not ins.is_empty() and ins.get("lines", []).size() > 2, "вступление дня %d" % day)
