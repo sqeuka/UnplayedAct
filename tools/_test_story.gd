@@ -423,9 +423,25 @@ func _run() -> void:
 	var ending_state = StateScript.new()
 	ending_state.new_game()
 	var ending_report: Dictionary = ending_state.ending_report()
-	for ending_id in ["A", "B", "C", "D", "E"]:
+	for ending_id in ["A", "C", "D", "E"]:
 		check(bool(ending_report[ending_id]["available"]), "обычный финал %s доступен как осознанный выбор" % ending_id)
-	check(not bool(ending_report["SECRET"]["available"]), "секретный финал закрыт без набора условий")
+	check(not bool(ending_report["B"]["available"]), "финал B закрыт, если показания не обезличены")
+	var saved_state = main._state
+	main._state = ending_state
+	var initial_options: Array = main._ending_options()
+	check(not initial_options.any(func(option): return str(option.get("id", "")) == "B"), "меню не предлагает B для открытой папки")
+	ending_state.set_flag("folder_privacy", "redacted")
+	ending_report = ending_state.ending_report()
+	check(bool(ending_report["B"]["available"]), "финал B доступен для обезличенных свидетельств")
+	var redacted_options: Array = main._ending_options()
+	check(redacted_options.any(func(option): return str(option.get("id", "")) == "B"), "меню предлагает B после обезличивания")
+	ending_state.set_flag("folder_privacy", "minimal")
+	check(not bool(ending_state.ending_report()["B"]["available"]), "финал B закрыт, если свидетельства исключены полностью")
+	main._state = saved_state
+	ending_state.set_flag("folder_privacy", "open")
+	check(not bool(ending_state.ending_report()["SECRET"]["available"]), "секретный финал закрывается при раскрытых именах")
+	ending_state.set_flag("folder_privacy", "redacted")
+	check(not bool(ending_state.ending_report()["SECRET"]["available"]), "секретный финал без набора условий остаётся закрытым")
 	ending_state.set_flag("hidden_room_found", true)
 	ending_state.add_evidence("FIN-COPIES")
 	ending_state.add_evidence("NIKITA-ALIVE")
