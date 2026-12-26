@@ -158,6 +158,8 @@ static func _day3_intro() -> Dictionary:
 	L.append(_l("alina", "neutral", "Ладно. Поехали."))
 	L.append(_label("merge"))
 	L.append(_n("Она везёт меня в театр. По дороге мы молчим. Дорога и ожидание у входа занимают время: к 10:20 Марина подтверждает согласованный визит. Алина остаётся у гардероба. Сначала я запрошу копию, потом смогу оспорить то, что в ней написано."))
+	L.append(_flag("incident_reported", true))
+	L.append(_flag("visit_agreed", true))
 	return _scene("home", "Дом Лавровых · кухня", ["egor", "alina"], L)
 
 
