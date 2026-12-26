@@ -128,8 +128,8 @@ func open_reply() -> void:
 	_title.text = "СООБЩЕНИЯ"
 	_subtitle.text = "1 новое · 07:38"
 	_clear_content()
-	_add_bubble("Здравствуйте, Егор! Ваше резюме рассмотрено. Приглашаем сегодня, 23 декабря, к 08:30 — собеседование и сразу первая смена. Спросите Марину Лебедеву, она встретит вас у входа.", "НОРИНСКИЙ МУНИЦИПАЛЬНЫЙ ТЕАТР", "07:38", false)
-	_add_note("Адрес: Норинск, Театральная площадь, 1.")
+	_add_bubble("Здравствуйте, Егор! Ваше резюме рассмотрено. Приглашаем сегодня, 23 декабря, к 08:50 — оформление допуска и начало первой смены. Спросите Марину Лебедеву, она встретит вас у входа.", "НОРИНСКИЙ МУНИЦИПАЛЬНЫЙ ТЕАТР", "07:38", false)
+	_add_note("Адрес: Норинск, Театральная площадь, 1. Встреча — в 08:50.")
 	_set_buttons([
 		{"text": "Закрыть", "action": "close", "accent": UAPalette.GOLD, "primary": true},
 	])
@@ -179,7 +179,7 @@ func _add_listing() -> void:
 	box.add_child(_make_label("Сортировка имущества и архива", 17, UAPalette.UI_TEXT))
 	box.add_child(_rule(UAPalette.UI_BORDER, 1.0))
 	box.add_child(_make_label("7 дней · комната и питание", 13, UAPalette.UI_TEXT))
-	box.add_child(_make_label("Оплата после закрытия ведомости", 13, UAPalette.UI_TEXT))
+	box.add_child(_make_label("Фиксированная оплата после закрытия ведомости", 13, UAPalette.UI_TEXT))
 	box.add_child(_make_label("Аккуратность. Опыт не нужен.", 13, UAPalette.UI_TEXT))
 	box.add_child(_make_label("Разобрать и сверить коробки перед передачей здания.", 12, UAPalette.UI_DIM, true))
 	_content.add_child(card)
