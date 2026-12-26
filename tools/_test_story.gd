@@ -231,6 +231,49 @@ func _run() -> void:
 	check(not tamara_text.contains("похудел"), "реплика Тамары не комментирует внешность")
 	check(tamara_text.contains("не обещай, что решишь за Воронцова"), "Тамара не требует от Егора невозможного обещания")
 
+	print("== 4b. Проверка доказательств дня 5 ==")
+	var day5_data: Dictionary = StoryScript.day(5)
+	var day5_items: Array = day5_data.get("items", [])
+	var scan_text: String = ""
+	var issue_text: String = ""
+	for item in day5_items:
+		if item is Dictionary:
+			var item_name: String = str((item as Dictionary).get("name", ""))
+			var item_lines: String = " ".join(PackedStringArray((item as Dictionary).get("lines", [])))
+			if item_name == "ScanLog":
+				scan_text = item_lines
+			elif item_name == "IssueRecord":
+				issue_text = item_lines
+	check(scan_text.contains("титульный лист 01") and scan_text.contains("приложения 02–07"), "журнал сканирования нумерует страницы корректно")
+	check(scan_text.contains("не устанавливает, кто физически работал"), "учётная запись не считается доказательством личности оператора")
+	check(issue_text.contains("Марина Олеговна Лебедева") and issue_text.contains("7 страниц"), "ведомость выдачи подтверждает передачу полного комплекта")
+	var marina_talk: Dictionary = day5_data.get("talks", {}).get("Marina", {})
+	var marina_requirements: Array = marina_talk.get("requires_all_evidence", [])
+	check(marina_requirements.has("DA07-SCAN-2212") and marina_requirements.has("DA07-ISSUE-2212"), "разговор с Мариной требует обе выписки")
+	var viktor_talk: Dictionary = day5_data.get("talks", {}).get("Viktor", {})
+	check(viktor_talk.get("requires_evidence", "") == "DA07-ACCESS-1910", "Виктору нельзя предъявить лист доступа до его получения")
+	check(not "седьмой лист" in str(day5_data.get("objective", "")), "цель дня не называет страницу 01 седьмым листом")
+	main._start_day(5)
+	await process_frame
+	drain()
+	var marina_target: UANPC = main._find_item("Marina") as UANPC
+	main._on_item_activated(marina_target)
+	await process_frame
+	check(not main._state.has_evidence("MARINA-CONFRONT"), "без выписок разговор не выдаёт улику о конфронтации")
+	check(not main._state.has_flag("talk_scene_5_Marina"), "полная сцена Марины закрыта до сбора обеих выписок")
+	drain()
+	main._on_item_activated(main._find_item("ScanLog"))
+	await process_frame
+	drain()
+	main._on_item_activated(main._find_item("IssueRecord"))
+	await process_frame
+	drain()
+	main._on_item_activated(marina_target)
+	await process_frame
+	check(main._state.has_evidence("MARINA-CONFRONT"), "после сбора обеих выписок открывается конфронтация")
+	check(main._state.has_flag("talk_scene_5_Marina"), "после сбора обеих выписок запускается полная сцена Марины")
+	drain()
+
 	print("== 5. Личная сцена Елены (день 5): выбор и улика ==")
 	main._start_day(5)
 	await process_frame
