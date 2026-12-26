@@ -493,6 +493,7 @@ static func chase_scene(direction: String) -> Dictionary:
 	L.append(_l("nadezhda", "neutral", "Я в ту сторону не смотрела. Увидела тебя, Геннадия позвала."))
 	L.append(_l("gushchin", "neutral", "Время обнаружения записал. Вызов тоже. Сейчас ещё раз наберу."))
 	L.append(_n("После медицинского осмотра Гущин даёт мне свой телефон, чтобы я позвонил Алине."))
+	L.append(_cast(["egor", "alina"]))
 	L.append(_l("alina", "serious", "Егор? Что случилось?"))
 	L.append(_l("egor", "neutral", "Поскользнулся у тамбура. Уже осмотрели. Всё нормально. Только телефон пропал."))
 	L.append(_l("alina", "serious", "Я приеду."))
