@@ -214,8 +214,12 @@ func ending_report() -> Dictionary:
 	# решения, а не награды за набор улик. D выбирается здесь, не в ранней ветке.
 	# Доступ к секретной сцене проверяется отдельно в main.gd с теми же условиями.
 	var report: Dictionary = {}
-	for ending_id in ["A", "B", "C", "D", "E"]:
+	for ending_id in ["A", "C", "D", "E"]:
 		report[ending_id] = {"available": true, "reasons": []}
+	var b_reasons: Array[String] = []
+	if str(flags.get("folder_privacy", "open")) != "redacted":
+		b_reasons.append("для варианта B нужны показания свидетелей с сокращёнными именами")
+	report["B"] = {"available": b_reasons.is_empty(), "reasons": b_reasons}
 	var secret_reasons: Array[String] = []
 	if not has_flag("hidden_room_found") or not has_evidence("FIN-COPIES"):
 		secret_reasons.append("не найдена скрытая кассовая комната и её финансовые копии")
