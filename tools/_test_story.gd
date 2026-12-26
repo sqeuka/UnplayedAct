@@ -172,7 +172,7 @@ func _run() -> void:
 			check(scene_text.contains("Технические приложения"), "Надежда отличает акт уборки от технических документов")
 			check(not scene_text.contains("тридцать лет подписываю"), "у Надежды нет противоречивого стажа")
 		else:
-			check(scene_text.contains("Девятнадцатого октября"), "Гущин называет каноническую дату внешнего осмотра")
+			check(scene_text.contains("девятнадцатого октября"), "Гущин называет каноническую дату внешнего осмотра")
 			check(scene_text.contains("не его фамилия"), "Гущин отделяет запись журнала от памяти")
 	var tamara_scene: Dictionary = DialoguesScript.talk_scene(4, "Tamara", main._state)
 	var tamara_text: String = ""
@@ -180,7 +180,7 @@ func _run() -> void:
 		if line is Dictionary:
 			tamara_text += str((line as Dictionary).get("text", "")) + "\\n"
 	check(not tamara_text.contains("похудел"), "реплика Тамары не комментирует внешность")
-	check(tamara_text.contains("не обещай за Воронцова"), "Тамара не требует от Егора невозможного обещания")
+	check(tamara_text.contains("не обещай, что решишь за Воронцова"), "Тамара не требует от Егора невозможного обещания")
 
 	print("== 5. Личная сцена Елены (день 5): выбор и улика ==")
 	main._start_day(5)
