@@ -142,7 +142,7 @@ static func _pavel_d4() -> Dictionary:
 		C._opt("press", "«Ты понимал, что подписываешь чужую ложь?»", "press", "press", [C._trust("pavel", -1)], "Павел откладывает отвёртку."),
 	], {"timeout": "fact"}))
 	L.append(C._label("guilt"))
-	L.append(C._l("pavel", "soft", "Он бы не подписал. Он бы заставил перепроверить. А я подписал."))
+	L.append(C._l("pavel", "soft", "Он бы остановил работу и заставил перепроверить. А я переписал строки."))
 	L.append(C._l("egor", "neutral", "Поэтому ты и хранишь копию."))
 	L.append(C._l("pavel", "neutral", "Поэтому."))
 	L.append(C._goto("give"))
@@ -150,7 +150,7 @@ static func _pavel_d4() -> Dictionary:
 	L.append(C._l("pavel", "neutral", "Копия есть. В ней видно время первоначальной записи и время поздней правки. Но по одному листу нельзя понять, кто распорядился её сделать."))
 	L.append(C._goto("give"))
 	L.append(C._label("press"))
-	L.append(C._l("pavel", "serious", "Я не подписывал. Я сводил. Разница есть."))
+	L.append(C._l("pavel", "serious", "Акт я не подписывал. Я сводил журнал — и переписал строки. Разница есть, но от ответственности она не освобождает."))
 	L.append(C._l("egor", "neutral", "Для него — есть. Для Нестерова — уже нет."))
 	L.append(C._l("pavel", "soft", "На, сам читай."))
 	L.append(C._goto("give"))
