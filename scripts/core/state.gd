@@ -210,60 +210,24 @@ func financial_sources() -> int:
 	return count
 
 func ending_report() -> Dictionary:
-	var privacy_ok: bool = str(flags.get("witness_privacy", "protected")) != "exposed"
-	var sig: bool = has_flag("signature_challenged")
+	# Диагностика повторяет фактическое меню дня 7: A–E — осознанные варианты
+	# решения, а не награды за набор улик. D выбирается здесь, не в ранней ветке.
+	# Доступ к секретной сцене проверяется отдельно в main.gd с теми же условиями.
 	var report: Dictionary = {}
-
-	# A. Открытый реестр
-	var a_reasons: Array[String] = []
-	if not sig:
-		a_reasons.append("подпись ещё не оспорена")
-	if independent_channels() < 2:
-		a_reasons.append("нужны минимум два независимых канала подтверждения")
-	if not privacy_ok:
-		a_reasons.append("личные данные свидетелей раскрыты")
-	report["A"] = {"available": a_reasons.is_empty(), "reasons": a_reasons}
-
-	# B. Свидетели
-	var b_reasons: Array[String] = []
-	if witness_count() < 2:
-		b_reasons.append("нужны минимум два подтверждённых свидетельства")
-	if not privacy_ok:
-		b_reasons.append("личные данные свидетелей раскрыты")
-	report["B"] = {"available": b_reasons.is_empty(), "reasons": b_reasons}
-
-	# C. Снять имя
-	var c_reasons: Array[String] = []
-	if not sig:
-		c_reasons.append("подпись ещё не оспорена")
-	if not has_evidence("ROOM-KEY-23"):
-		c_reasons.append("нет квитанции ROOM-KEY-23")
-	if not (has_evidence("INV-CLOSE-28-B") or has_evidence("INV-CLOSE-28-VERSIONLOG")):
-		c_reasons.append("нет ведомости или журнала версий")
-	report["C"] = {"available": c_reasons.is_empty(), "reasons": c_reasons}
-
-	# D. Тихий выход — только ранний выбор в начале III акта
-	report["D"] = {"available": false, "reasons": ["доступно только в начале III акта — если уехать после нападения"]}
-
-	# E. Последний хранитель
-	report["E"] = {"available": true, "reasons": []}
-
-	# Секретный финал
-	var s_reasons: Array[String] = []
-	if not has_evidence("HIDDEN-CASH-SET"):
-		s_reasons.append("не найдена старая кассовая комната")
-	if not has_evidence("NIKITA-ALIVE-MSG"):
-		s_reasons.append("нет подтверждения, что Никита жив и уехал")
-	if not has_evidence("KORNEEV-POST-0211"):
-		s_reasons.append("нет открытки Корнеева")
-	if financial_sources() < 2:
-		s_reasons.append("нужны минимум два независимых финансовых источника")
-	if not has_evidence("DA-07-R"):
-		s_reasons.append("нужно сопоставить копии с DA-07-R")
-	if not privacy_ok:
-		s_reasons.append("личные данные свидетелей раскрыты")
-	report["SECRET"] = {"available": s_reasons.is_empty(), "reasons": s_reasons}
-
+	for ending_id in ["A", "B", "C", "D", "E"]:
+		report[ending_id] = {"available": true, "reasons": []}
+	var secret_reasons: Array[String] = []
+	if not has_flag("hidden_room_found") or not has_evidence("FIN-COPIES"):
+		secret_reasons.append("не найдена скрытая кассовая комната и её финансовые копии")
+	if not has_evidence("NIKITA-ALIVE"):
+		secret_reasons.append("нет подтверждения о Никите")
+	if not has_evidence("KORNEEV-POST-0211") or not has_flag("elena_trust"):
+		secret_reasons.append("нет открытки Корнеева или доверительного разговора с Еленой")
+	if not has_evidence("ST04-07"):
+		secret_reasons.append("не найден режиссёрский экземпляр второго акта")
+	if str(flags.get("folder_privacy", "open")) == "open":
+		secret_reasons.append("имена свидетелей не скрыты")
+	report["SECRET"] = {"available": secret_reasons.is_empty(), "reasons": secret_reasons}
 	return report
 
 func to_dict() -> Dictionary:
