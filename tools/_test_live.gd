@@ -136,6 +136,8 @@ func satisfy(day: int) -> void:
 				act("AdminDoor")
 				if main._choice != null and main._choice.is_open():
 					choose("alina")
+			"admin_key_returned":
+				act("Gushchin")
 			"da07r_dispute":
 				act("Dispute")
 				if main._choice != null and main._choice.is_open():
@@ -274,6 +276,7 @@ func _run() -> void:
 	satisfy(2)
 	check(main._day_is_complete(), "день 2 выполнен (%d/%d)" % [main._day_required_done(), main._day_required_total()])
 	check(main._state.has_flag("recording_made"), "после сверки DA-07 запись становится доступна")
+	check(main._state.has_flag("admin_key_returned"), "дежурный ключ возвращён Гущину")
 	act("ExitDoor")
 	check(main._choice_mode == "chase" or main._choice.is_open(), "погоня: выбор направления")
 	choose("guard")
