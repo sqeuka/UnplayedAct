@@ -413,6 +413,8 @@ static func recording_scene() -> Dictionary:
 	L.append(_l("vorontsov", "neutral", "А ты уже получил оплату за прошлую поставку."))
 	L.append(_n("Пауза. Чистов поворачивает голову к двери. Я успеваю отвести телефон.", {"fx": "heartbeat"}))
 	L.append(_l("chistov", "serious", "У двери был человек с временным пропуском.", {"closeup": true}))
+	L.append(_l("vorontsov", "serious", "Лицо видел?"))
+	L.append(_l("chistov", "neutral", "Нет. Только пропуск. Похоже, новый временный работник."))
 	L.append(_l("vorontsov", "neutral", "Сегодня такой один."))
 	L.append(_l("chistov", "neutral", "Значит, он?"))
 	L.append(_l("vorontsov", "serious", "Не додумывай. Сначала устройство. Если запись есть, её нужно вернуть."))
