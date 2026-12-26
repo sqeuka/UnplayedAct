@@ -135,10 +135,40 @@ func _run() -> void:
 	check(not main._dialogue_open, "флаг диалога сброшен")
 	check(main._player.controls_enabled(), "управление вернулось после вступления")
 
-	print("== 4. Личная сцена Тамары (день 4) ==")
+	print("== 4. Порядок улик дня 4: Денис и Павел ==")
 	main._start_day(4)
 	await process_frame
 	drain()
+	var denis_target: UAInteractable = main._find_item("Denis") as UAInteractable
+	var pavel_target: UAInteractable = main._find_item("Pavel") as UAInteractable
+	main._on_item_activated(denis_target)
+	await process_frame
+	check(main._vn.is_open(), "до технического журнала доступен предварительный разговор с Денисом")
+	check(not main._state.has_evidence("DENIS-CORRECTION"), "поправка памяти Дениса не выдаётся до изучения журнала")
+	check(not main._state.has_flag("talk_scene_4_Denis"), "полная сцена Дениса не запускается без технического журнала")
+	drain()
+	main._on_item_activated(pavel_target)
+	await process_frame
+	check(main._vn.is_open(), "до технического журнала доступен предварительный разговор с Павлом")
+	check(not main._state.has_evidence("PAVEL-COPY"), "копия Павла не выдаётся до изучения технического журнала")
+	check(not main._state.has_flag("talk_scene_4_Pavel"), "полная сцена Павла не запускается без технического журнала")
+	drain()
+	main._on_item_activated(main._find_item("TechJournal"))
+	await process_frame
+	drain()
+	check(main._state.has_evidence("TECH-JOURNAL"), "технический журнал получен")
+	main._on_item_activated(denis_target)
+	await process_frame
+	check(main._vn.is_open() and main._vn._cast == ["egor", "denis"], "после журнала открывается полная сцена Дениса")
+	check(main._state.has_evidence("DENIS-CORRECTION"), "после сверки выдаётся поправка памяти Дениса")
+	drain()
+	main._on_item_activated(pavel_target)
+	await process_frame
+	check(main._vn.is_open() and main._vn._cast == ["egor", "pavel"], "после журнала открывается полная сцена Павла")
+	check(main._state.has_evidence("PAVEL-COPY"), "после сверки Павел выдаёт ограниченную копию")
+	drain()
+
+	print("== 4a. Личная сцена Тамары (день 4) ==")
 	main._on_item_activated(main._find_item("Tamara"))
 	await process_frame
 	check(main._vn.is_open(), "сцена Тамары открыта")
