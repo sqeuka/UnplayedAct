@@ -347,6 +347,49 @@ func _run() -> void:
 	check(DialoguesScript.talk_scene(6, "Vorontsov", state).size() > 0, "ветвящийся разговор с Воронцовым")
 	check(DialoguesScript.talk_scene(7, "Marina", state).size() > 0, "последний разговор с Мариной")
 
+	print("== 6a. Проверка причинности дня 6 ==")
+	var day6_data: Dictionary = StoryScript.day(6)
+	var day6_required: Array = day6_data.get("required", [])
+	check(day6_required.has("DA-07-R") and day6_required.has("VERSIONLOG") and day6_required.has("VORONTSOV-TALK"), "обязательные улики дня 6 относятся к новой редакции и разговору")
+	check(not day6_required.has("VETROV-NOTE-1910"), "ответ Ветрова не блокирует завершение дня")
+	check(not day6_required.has("NIKITA-ALIVE"), "подтверждение жизни Никиты не раскрывается в обычном прохождении")
+	var day6_talks: Dictionary = day6_data.get("talks", {})
+	var vorontsov_requirements: Array = day6_talks.get("Vorontsov", {}).get("requires_all_evidence", [])
+	check(vorontsov_requirements.has("DA-07-R") and vorontsov_requirements.has("VERSIONLOG"), "Воронцов обсуждает даты только после изучения обоих документов")
+	var day6_items: Array = day6_data.get("items", [])
+	var vetrov_item: Dictionary = {}
+	var nikita_contact_item: Dictionary = {}
+	var version_log_text: String = ""
+	for item in day6_items:
+		if item is Dictionary:
+			var item_name: String = str((item as Dictionary).get("name", ""))
+			if item_name == "VetrovNote":
+				vetrov_item = item
+			elif item_name == "NikitaContact":
+				nikita_contact_item = item
+			elif item_name == "VersionLog":
+				version_log_text = " ".join(PackedStringArray((item as Dictionary).get("lines", [])))
+	check(vetrov_item.get("requires_flags", []).has("vetrov_request_sent"), "ответ Ветрова появляется только после отправленного запроса")
+	check(nikita_contact_item.get("requires_evidence", "") == "NIKITA-SCHEDULE", "контакт Никиты строится на ранее найденном графике")
+	check(version_log_text.contains("25.12.2026") and version_log_text.contains("27.12.2026"), "журнал различает дату административного утверждения и регистрацию файла")
+	check(version_log_text.contains("Физическая передача в муниципальное хранилище ещё не состоялась"), "полный приём утверждён до фактической передачи")
+	var day7_items: Array = StoryScript.day(7).get("items", [])
+	var nikita_note: Dictionary = {}
+	for item in day7_items:
+		if item is Dictionary and str((item as Dictionary).get("name", "")) == "NikitaNote":
+			nikita_note = item
+	check(nikita_note.get("requires_flags", []).has("nikita_contact_requested"), "сообщение о Никите появляется только после запроса посреднику")
+	check(not StoryScript.day(7).get("required", []).has("NIKITA-ALIVE"), "секретное подтверждение не является обязательной уликой финального дня")
+	var day5_items: Array = StoryScript.day(5).get("items", [])
+	var vetrov_request_item: Dictionary = {}
+	for item in day5_items:
+		if item is Dictionary and str((item as Dictionary).get("name", "")) == "VetrovRequest":
+			vetrov_request_item = item
+	check(vetrov_request_item.get("requires_evidence", "") == "DA07-ACCESS-1910", "запрос Ветрову доступен только после нахождения адреса")
+	var day6_intro: Dictionary = CinematicsScript.day_intro(6, state)
+	var day6_intro_text: String = " ".join(PackedStringArray(_scene_texts(day6_intro)))
+	check(not day6_intro_text.contains("Где седьмая?") and not day6_intro_text.contains("Седьмую упаковали отдельно"), "вступление дня 6 больше не смешивает страницы и коробки")
+
 	print("== 6б. Целостность всех веток ==")
 	var talk_map: Dictionary = {
 		3: ["Marina", "Alina"],
