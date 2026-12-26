@@ -223,6 +223,25 @@ func _run() -> void:
 	var pavel_recording_text: String = " ".join(PackedStringArray(_scene_texts(DialoguesScript.talk_scene(4, "Pavel", state))))
 	check("Ты в тот вечер что-то показывал" in pavel_recording_text, "Павел учитывает, что Егор показывал ему запись")
 	state.set_flag("pavel_saw_recording", had_pavel_recording)
+
+	print("== 6в. День 5: три взаимосвязанных документа ==")
+	var day5: Dictionary = StoryScript.day(5)
+	check(StoryScript.start_minutes(5) == 10 * 60, "день 5 начинается в 10:00")
+	var day5_required: Array = day5.get("required", [])
+	for evidence_id in ["DA07-SCAN-2212", "DA07-ISSUE-2212", "VIKTOR-REPORT", "KORNEEV-LETTER", "LVOV-RECEIPT", "MARINA-CONFRONT"]:
+		check(day5_required.has(evidence_id), "день 5 требует улику " + evidence_id)
+	var day5_items: Array = day5.get("items", [])
+	var issue_record_text: String = ""
+	for day5_item in day5_items:
+		if day5_item is Dictionary and str((day5_item as Dictionary).get("evidence", "")) == "DA07-ISSUE-2212":
+			issue_record_text = " ".join(PackedStringArray((day5_item as Dictionary).get("lines", [])))
+	check(issue_record_text.contains("М. Лебедева") and issue_record_text.contains("семь страниц"), "запись выдачи подтверждает получение полного комплекта Мариной")
+	var day5_talks: Dictionary = day5.get("talks", {})
+	var marina_day5: Dictionary = day5_talks.get("Marina", {})
+	check(marina_day5.get("requires_evidence", "") == "DA07-SCAN-2212", "разговор с Мариной требует журнал сканирования")
+	check("запись выдачи" in str(marina_day5.get("requires_pages", [""])[0]).to_lower(), "подсказка Марины объясняет необходимость записи выдачи")
+	var marina_scene_text: String = " ".join(PackedStringArray(_scene_texts(DialoguesScript.talk_scene(5, "Marina", state))))
+	check("полный комплект на проверку" in marina_scene_text.to_lower(), "Марина слышит предъявление записи выдачи в отдельной сцене")
 	for day in range(2, 8):
 		var ins: Dictionary = CinematicsScript.day_intro(day, state)
 		check(not ins.is_empty() and ins.get("lines", []).size() > 2, "вступление дня %d" % day)
