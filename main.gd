@@ -1773,8 +1773,6 @@ func _day_talk(target: UAInteractable) -> bool:
 		pages.append("Воронцов: «Разговор — не документ. Там про пакеты и про плановую строку. Кто снимал — я не знаю».")
 	if _day == 6 and target.name == "Vorontsov" and _state.has_flag("marina_saw_recording") and not _recording_can_be_cited():
 		pages.append("Воронцов: «Марина говорила, вы что-то записывали. Не советую ссылаться на запись, которой у вас нет».")
-	if _day == 4 and target.name == "Pavel" and _state.has_flag("pavel_saw_recording"):
-		pages.insert(0, "Павел: «Ты в тот вечер что-то показывал. Я не разобрал, а переспрашивать не стал».")
 	var talk_key: String = "talked_%d_%s" % [_day, target.name]
 	_state.set_flag(talk_key, true)
 	_state.apply_effects(["person:" + target.name.to_lower()])
