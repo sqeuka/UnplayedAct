@@ -17,7 +17,7 @@ static func talk_scene(day: int, npc: String, state: UAState) -> Dictionary:
 			if npc == "Denis":
 				return _denis_d4()
 			if npc == "Pavel":
-				return _pavel_d4()
+				return _pavel_d4(state)
 			if npc == "Gushchin":
 				return _gushchin_d4()
 			if npc == "Tamara":
@@ -125,8 +125,10 @@ static func _denis_d4() -> Dictionary:
 	return C._scene("stage", "Сцена · день", ["egor", "denis"], L)
 
 
-static func _pavel_d4() -> Dictionary:
+static func _pavel_d4(state: UAState) -> Dictionary:
 	var L: Array = []
+	if state.has_flag("pavel_saw_recording"):
+		L.append(C._l("pavel", "neutral", "Ты в тот вечер что-то показывал. Я не разобрал, а переспрашивать не стал."))
 	L.append(C._n("Павел сидит на верстаке. В руках — отвёртка, которую он не крутит."))
 	L.append(C._l("egor", "neutral", "В журнале работы написано, что проверка была до акта. Но в акте дата раньше."))
 	L.append(C._l("pavel", "neutral", "Так бывает, когда бумаги догоняют работу."))
