@@ -189,6 +189,7 @@ func _run() -> void:
 	check(main._vn._bg_name == "lobby", "фон сменился на вестибюль")
 	main._vn._on_choice_pressed("ask")
 	check(main._vn._result == ["ask"], "выбор записан")
+	check("Перед подписью уточню" in main._vn._text.text, "ветка вопроса по ROOM-KEY-23 показана")
 	drain()
 	print("== 1. Прибытие ==")
 	check(main._player.position == main.ARCHIVE_SPOT, "Егор в архивной")
@@ -198,7 +199,7 @@ func _run() -> void:
 	check(main._player.controls_enabled(), "управление вернулось")
 	var marina: UANPC = main._find_item("Marina") as UANPC
 	check(marina != null and L.room_at(marina.position).get("letter", "") == "A", "Марина в архивной")
-	check(main._hud._clock_time != null and main._hud._clock_time.text == "16:20", "часы 16:20")
+	check(main._hud._clock_time != null and main._hud._clock_time.text == "08:50", "часы 08:50")
 	check("до 19:00" in main._hud._clock_deadline.text, "дедлайн 19:00 в HUD")
 	check(main._hud._card_headline == null, "карточка слева сверху убрана")
 	check(main._hud._evidence_chip == null, "чип улик убран")
