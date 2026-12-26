@@ -28,7 +28,7 @@ const DialoguesScript: GDScript = preload("res://scripts/game/dialogues.gd")
 const L: GDScript = preload("res://scripts/game/layout.gd")
 
 const OBJECTIVE_TOTAL: int = 3
-const CLOCK_START_MINUTES: int = 16 * 60 + 20
+const CLOCK_START_MINUTES: int = 8 * 60 + 50
 const CLOCK_STEP_MINUTES: int = 2
 ## Автосохранение смены: продолжение доступно из стартового меню.
 const SAVE_PATH: String = "user://save.json"
