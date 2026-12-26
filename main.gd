@@ -741,6 +741,12 @@ func _day_item(target: UAInteractable) -> bool:
 	if target.name == "HiddenStand":
 		_on_hidden_stand(target)
 		return true
+	if _day == 5 and target.name == "VetrovRequest":
+		_on_vetrov_request()
+		return true
+	if _day == 6 and target.name == "NikitaContact":
+		_on_nikita_contact()
+		return true
 	if target.name == "FinalFolder":
 		_on_final_folder()
 		return true
@@ -1615,7 +1621,18 @@ func _apply_day_placements() -> void:
 func _spawn_day_items() -> void:
 	_cleanup_day_items()
 	for entry in _day_data.get("items", []):
-		_spawn_day_item(entry)
+		if not (entry is Dictionary):
+			continue
+		var required_evidence: String = str(entry.get("requires_evidence", ""))
+		if required_evidence != "" and not _state.has_evidence(required_evidence):
+			continue
+		var requirements_met: bool = true
+		for required_flag in _to_string_array(entry.get("requires_flags", [])):
+			if not _state.has_flag(required_flag):
+				requirements_met = false
+				break
+		if requirements_met:
+			_spawn_day_item(entry)
 
 
 func _spawn_day_item(entry: Dictionary) -> UAInteractable:
@@ -2043,6 +2060,10 @@ func _on_choice_chosen(option_id: String) -> void:
 				_elena_postcard_harsh()
 		"da07r":
 			_apply_da07r_choice(option_id)
+		"vetrov_request":
+			_apply_vetrov_request(option_id)
+		"nikita_contact":
+			_apply_nikita_contact(option_id)
 		"folder_privacy":
 			_apply_folder_privacy(option_id)
 		"folder_recording":
@@ -2378,6 +2399,66 @@ func _day2_action(target: UAInteractable) -> bool:
 	_save_game()
 	_refresh_hud()
 	return true
+
+## День 5: необязательный запрос независимому специалисту Илье Ветрову.
+func _on_vetrov_request() -> void:
+	if _state.has_flag("vetrov_request_decided"):
+		if _state.has_flag("vetrov_request_sent"):
+			_start_dialogue("", "", ["Запрос Ветрову уже отправлен. Ответ может прийти завтра."])
+		else:
+			_start_dialogue("", "", ["Я решил не обращаться к Ветрову. Одного имени в журнале доступа недостаточно, чтобы втягивать его в эту историю."])
+		return
+	_choice_mode = "vetrov_request"
+	if _player != null:
+		_player.set_controls_enabled(false)
+	_choice.present("ОБРАЩАТЬСЯ К ВЕТРОВУ?", "В журнале доступа есть официальный адрес внешнего специалиста. Можно попросить его подтвердить только собственный осмотр 19 октября. Ответ не обязателен для завершения смены.", [
+		{"id": "send", "text": "Отправить короткий запрос"},
+		{"id": "skip", "text": "Не обращаться"},
+	])
+
+
+func _apply_vetrov_request(option_id: String) -> void:
+	if _player != null:
+		_player.set_controls_enabled(true)
+	_state.set_flag("vetrov_request_decided", true)
+	if option_id == "send":
+		_state.set_flag("vetrov_request_sent", true)
+		_start_dialogue("", "", ["Отправляю короткий запрос по официальному адресу. Спрашиваю только о том, что Ветров лично видел 19 октября."])
+	else:
+		_start_dialogue("", "", ["Не отправляю запрос. Имени в журнале доступа недостаточно, чтобы втягивать Ветрова в эту историю."])
+	_save_game()
+	_refresh_hud()
+
+
+## День 6: необязательный запрос через кадрового посредника TEMP-11 о статусе Никиты.
+func _on_nikita_contact() -> void:
+	if _state.has_flag("nikita_contact_decided"):
+		if _state.has_flag("nikita_contact_requested"):
+			_start_dialogue("", "", ["Запрос посреднику TEMP-11 уже отправлен. Если ответ придёт, он будет в итоговой приёмной."])
+		else:
+			_start_dialogue("", "", ["Я решил не запрашивать сведения о Никите. Его адрес мне не нужен."])
+		return
+	_choice_mode = "nikita_contact"
+	if _player != null:
+		_player.set_controls_enabled(false)
+	_choice.present("ЗАПРОСИТЬ ПОДТВЕРЖДЕНИЕ О НИКИТЕ?", "Код TEMP-11 позволяет обратиться к кадровому посреднику. Можно запросить только подтверждение завершения сезонной работы, без адреса, контактов или текущего места Никиты.", [
+		{"id": "send", "text": "Отправить запрос через посредника"},
+		{"id": "skip", "text": "Не обращаться"},
+	])
+
+
+func _apply_nikita_contact(option_id: String) -> void:
+	if _player != null:
+		_player.set_controls_enabled(true)
+	_state.set_flag("nikita_contact_decided", true)
+	if option_id == "send":
+		_state.set_flag("nikita_contact_requested", true)
+		_start_dialogue("", "", ["Отправляю запрос TEMP-11. Прошу подтвердить только статус сезонной работы, без личных данных."])
+	else:
+		_start_dialogue("", "", ["Не отправляю запрос. График подтверждает неявку, но я не буду искать его адрес."])
+	_save_game()
+	_refresh_hud()
+
 
 ## День 6: оспорить новую редакцию DA-07-R или принять её (сцена 6.1).
 func _on_dispute_request() -> void:
