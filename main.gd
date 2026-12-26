@@ -1357,7 +1357,15 @@ func _check_deadline() -> void:
 		return
 	if _minutes < _deadline:
 		return
-	if _day_is_complete():
+	var deadline_task_complete: bool = _day_is_complete()
+	if _day == 2:
+		# Дедлайн 14:00 относится только к сверке DA-07, а не к вечерней записи и остальным делам дня.
+		deadline_task_complete = (
+			_state.has_evidence("DA07-7P")
+			and _state.has_evidence("DA07-ACCESS-1910")
+			and _state.has_evidence("DA07-DATES")
+		)
+	if deadline_task_complete:
 		return
 	_late = true
 	_state.set_flag("late_d%d" % _day, true)
@@ -1842,6 +1850,13 @@ func _after_day_outro(_result: Dictionary) -> void:
 func _on_admin_door(target: UAInteractable) -> void:
 	if not _state.has_flag("admin_key"):
 		_start_dialogue("", "", ["Дверь административной заперта. Ключ — у Гущина на посту охраны."])
+		return
+	var missing_pages: Array[String] = []
+	for evidence_id in ["DA07-7P", "DA07-ACCESS-1910", "DA07-DATES"]:
+		if not _state.has_evidence(evidence_id):
+			missing_pages.append(evidence_id)
+	if not missing_pages.is_empty():
+		_start_dialogue("", "", ["Я ещё не сверил весь DA-07. Сначала нужно изучить титул, журнал доступа и даты приложений. Иначе я даже не пойму, о чём они говорят."])
 		return
 	_vn_bg_override = "office"
 	_vn_place_override = "Административная"
