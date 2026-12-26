@@ -351,6 +351,7 @@ func _run() -> void:
 	var day6_data: Dictionary = StoryScript.day(6)
 	var day6_required: Array = day6_data.get("required", [])
 	check(day6_required.has("DA-07-R") and day6_required.has("VERSIONLOG") and day6_required.has("VORONTSOV-TALK"), "обязательные улики дня 6 относятся к новой редакции и разговору")
+	check(not day6_required.has("CHISTOV-APPEAR"), "разговор с Чистовым остаётся необязательным")
 	check(not day6_required.has("VETROV-NOTE-1910"), "ответ Ветрова не блокирует завершение дня")
 	check(not day6_required.has("NIKITA-ALIVE"), "подтверждение жизни Никиты не раскрывается в обычном прохождении")
 	var day6_talks: Dictionary = day6_data.get("talks", {})
