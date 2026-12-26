@@ -244,7 +244,7 @@ func _run() -> void:
 	await create_timer(2.4).timeout
 	print("== 3. День 2: DA-07, ключ, запись, погоня ==")
 	check(main._day == 2, "наступил день 2 (сейчас %d)" % main._day)
-	check(main._deadline == 14 * 60 and main._deadline_text == "проверить DA-07", "дедлайн 14:00 «сдать DA-07»")
+	check(main._deadline == 14 * 60 and main._deadline_text == "проверить DA-07", "дедлайн 14:00 относится к проверке DA-07")
 	check(main._vn.is_open(), "вступление дня 2 — VN")
 	drain()
 	for nm in ["DA07Lists", "DA07Access", "DA07Dates", "AdminDoor"]:
@@ -258,6 +258,15 @@ func _run() -> void:
 	check(main._state.has_flag("admin_key"), "Гущин выдал дежурный ключ, несмотря на невозвращённый запасной")
 	act("AdminDoor")
 	check(not main._state.has_flag("recording_made"), "запись закрыта до сверки DA-07")
+	act("DA07Lists")
+	act("DA07Access")
+	act("DA07Dates")
+	var before_deadline: int = main._minutes
+	main._minutes = 14 * 60
+	main._check_deadline()
+	check(not main._late, "проверка DA-07 до 14:00 закрывает свой дедлайн независимо от вечерней записи")
+	main._minutes = before_deadline
+	main._refresh_hud()
 	act("Nadezhda")
 	check(main._state.has_evidence("NADEZHDA-WITNESS"), "Надежда — свидетельство")
 	act("Pavel")
