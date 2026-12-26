@@ -2569,8 +2569,10 @@ func _ending_notes(ending_id: String) -> Array[String]:
 	if ending_id == "B":
 		if privacy == "open":
 			out.append("Закрытая передача не спрятала имена: свидетели узнали об этом и говорили с оглядкой.")
+		elif privacy == "redacted":
+			out.append("Показания остались в папке без имён и должностей; свидетели не оказались в публичном поле.")
 		else:
-			out.append("Свидетели остались в тени — и охотнее шли на разговор.")
+			out.append("Чужие показания не вошли в папку. В деле остались только документы и слова Егора.")
 	if ending_id == "E":
 		var dispute_e: String = str(_state.get_flag("da07r_dispute", ""))
 		if dispute_e == "dispute":
