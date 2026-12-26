@@ -203,6 +203,13 @@ func _run() -> void:
 	var day4_required: Array = day4.get("required", [])
 	for evidence_id in ["NIKITA-SCHEDULE", "TECH-JOURNAL", "DENIS-CORRECTION", "PAVEL-COPY", "GUARD-ACCESS"]:
 		check(day4_required.has(evidence_id), "день 4 требует улику " + evidence_id)
+	var day4_items: Array = day4.get("items", [])
+	var tech_journal_text: String = ""
+	for day4_item in day4_items:
+		if day4_item is Dictionary and str((day4_item as Dictionary).get("evidence", "")) == "TECH-JOURNAL":
+			tech_journal_text = " ".join(PackedStringArray((day4_item as Dictionary).get("lines", [])))
+	check(tech_journal_text.contains("19.10") and tech_journal_text.contains("20.10"), "технический журнал содержит отдельную хронологию сцены")
+	check(tech_journal_text.contains("28.09") and tech_journal_text.contains("03.10") and tech_journal_text.contains("29.09"), "технический журнал содержит хронологию ремонтной правки")
 	var day4_talks: Dictionary = day4.get("talks", {})
 	for npc_name in ["Denis", "Pavel"]:
 		var day4_talk: Dictionary = day4_talks.get(npc_name, {})
