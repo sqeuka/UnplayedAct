@@ -253,6 +253,8 @@ func _run() -> void:
 	var viktor_talk: Dictionary = day5_data.get("talks", {}).get("Viktor", {})
 	check(viktor_talk.get("requires_evidence", "") == "DA07-ACCESS-1910", "Виктору нельзя предъявить лист доступа до его получения")
 	check(not "седьмой лист" in str(day5_data.get("objective", "")), "цель дня не называет страницу 01 седьмым листом")
+	check(not "седьмой лист" in str(day5_data.get("labels", {}).get("MARINA-CONFRONT", "")), "журнал задач не называет титульный лист седьмым")
+	check(not "седьмой лист" in str(day5_data.get("talks", {}).get("Marina", {}).get("pages", [])), "конфронтация не путает номер страницы")
 	main._start_day(5)
 	await process_frame
 	drain()
