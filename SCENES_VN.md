@@ -721,7 +721,7 @@ evidence: INCIDENT-24
 ```text
 bg: bg_service_tambour
 time: сразу после преследования
-cast: egor center (на полу у стены); nadezhda left; gushchin right (входит → вызывает помощь); затем egor + alina (телефонный разговор)
+cast: egor center (на полу у стены); nadezhda left; gushchin right (входит → вызывает помощь); затем egor + alina (телефонный разговор и короткий переход домой)
 lines:
 Надежда Григорьевна [serious]: «Геннадий! Иди сюда. Быстро.»
 Гущин [soft]: «Ну что, лёд опять выиграл?»
@@ -742,6 +742,7 @@ lines:
 Алина [serious]: «Я приеду.»
 Егор [neutral]: «Не надо. Я сам доберусь. Завтра поговорим.»
 action: Егор возвращает телефон Гущину
+transition: bg_service_tambour → bg_home; дома Алина читает выписку
 action: Гущин вносит в журнал время обнаружения и вызова помощи
 evidence: INCIDENT-24
 flag: phone_lost = true
