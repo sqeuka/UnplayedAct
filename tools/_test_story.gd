@@ -6,6 +6,7 @@ const L: GDScript = preload("res://scripts/game/layout.gd")
 const CastScript: GDScript = preload("res://scripts/game/cast.gd")
 const CinematicsScript: GDScript = preload("res://scripts/game/cinematics.gd")
 const DialoguesScript: GDScript = preload("res://scripts/game/dialogues.gd")
+const StoryScript: GDScript = preload("res://scripts/game/story.gd")
 
 var fails: int = 0
 var oks: int = 0
@@ -188,6 +189,11 @@ func _run() -> void:
 	drain()
 	check(main._state.trust_of("tamara", 2) == t_before + 1, "повтор не изменил доверие")
 
+	var day4_talks: Dictionary = StoryScript.day(4).get("talks", {})
+	var denis_pre_pages: Array = day4_talks.get("Denis", {}).get("requires_pages", [])
+	var denis_pre_text: String = " ".join(PackedStringArray(denis_pre_pages))
+	check(denis_pre_text.contains("Ты помнишь, когда проверяли свет"), "предварительный вопрос Денису не предполагает прежнего заявления")
+	check(not denis_pre_text.contains("Ты говорил"), "предварительная реплика не приписывает Денису несуществующую реплику")
 	print("== 4a. Статическая проверка остальных сцен дня 4 ==")
 	for npc_name in ["Nadezhda", "Gushchin"]:
 		var scene: Dictionary = DialoguesScript.talk_scene(4, npc_name, main._state)
