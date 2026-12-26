@@ -716,6 +716,11 @@ func _day1_item(target: UAInteractable) -> bool:
 	if target.name == "WorkerPhone":
 		_day1_phone()
 		return true
+	# Документы творческой и административной папок открываются после обычной
+	# сверки коробок: первые действия смены остаются бытовой работой.
+	if target.name in ["FolderSt04", "NoticeCancel", "FolderDa07"] and _stage < 2:
+		_start_dialogue("", "", ["Сначала нужно закончить сверку трёх коробок. Марина просила не смешивать рабочие папки с текущей описью."])
+		return true
 	if target.name == "ExitDoor":
 		_day1_exit()
 		return true
@@ -1149,10 +1154,19 @@ func _arrival_vn() -> void:
 			{"who": "marina", "emotion": "neutral", "text": "Пойдёмте. Покажу, где вы будете работать."},
 			{"bg": "lobby", "place": "Вестибюль · гардероб", "time": t},
 			{"who": "egor", "emotion": "neutral", "text": "Я иду за ней. Пальто на вешалках, под лампой — стойка, на стойке бумага."},
-			{"who": "marina", "emotion": "neutral", "text": "Вот. Это подтверждение ключа и комнаты, а не архива. Прочитайте и подпишите."},
-			{"choice": [{"id": "sign", "text": "Прочитать и подписать"}, {"id": "ask", "text": "«А что именно я подписываю?»"}], "prompt": "Квитанция ROOM-KEY-23"},
-			{"who": "marina", "emotion": "serious", "text": "Ключ от комнаты и место на семь дней. Про архив здесь ни слова. Всё, что вы примете по архиву, — отдельно."},
-			{"who": "egor", "emotion": "neutral", "text": "Подписываю. ROOM-KEY-23: комната и ключ."},
+			{"who": "marina", "emotion": "neutral", "text": "Вот квитанция ROOM-KEY-23. Прочитайте, пожалуйста."},
+			{"choice": [
+				{"id": "sign", "text": "Прочитать квитанцию и подписать", "goto": "key_sign"},
+				{"id": "ask", "text": "Уточнить, что именно подтверждает подпись", "goto": "key_ask"}
+			], "prompt": "Квитанция ROOM-KEY-23"},
+			{"label": "key_sign"},
+			{"who": "egor", "emotion": "neutral", "text": "Читаю: комната и ключ на семь дней. Подписываю."},
+			{"goto": "key_merge"},
+			{"label": "key_ask"},
+			{"who": "egor", "emotion": "neutral", "text": "Перед подписью уточню: это подтверждает только получение комнаты?"},
+			{"who": "marina", "emotion": "serious", "text": "Да. Ключ и место на семь дней. Про архив здесь ни слова. Всё, что вы примете по архиву, — отдельно."},
+			{"who": "egor", "emotion": "neutral", "text": "Хорошо. Тогда подпишу."},
+			{"label": "key_merge"},
 			{"who": "marina", "emotion": "soft", "text": "Спасибо. Пойдёмте, провожу вас в архивную."},
 			{"bg": "corridor", "place": "Служебный коридор", "time": t},
 			{"who": "egor", "emotion": "neutral", "text": "Мы идём мимо закрытых дверей. Где-то капает вода, где-то гудит лампа. В конце коридора Марина открывает дверь."},
@@ -2216,7 +2230,7 @@ func _ending_options() -> Array:
 	return options
 
 
-## День 1: сообщение Алине (сцена 1.5 — «стеллаж, который переживёт нас обоих»).
+## День 1: сообщение Алине — заработок и решение о переезде.
 func _day1_phone() -> void:
 	_state.apply_effects(["person:alina"])
 	_play_sound("blip")
