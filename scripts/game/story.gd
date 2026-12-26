@@ -15,7 +15,7 @@ const DAY1_ITEMS: Array[String] = [
 const DAYS: Dictionary = {
 	1: {
 		"date": "23 ДЕКАБРЯ", "title": "ПЕРВАЯ СМЕНА", "headline": "СМЕНА 1 · АРХИВНАЯ",
-		"start_minutes": 16 * 60 + 20,
+		"start_minutes": 8 * 60 + 50,
 		"deadline": 19 * 60, "deadline_text": "закрыть смену",
 		"npcs": ["Marina", "Pavel", "Vorontsov", "Tamara", "Denis", "Chistov", "Gushchin", "Nadezhda"],
 		"report_title": "СМЕНА 1 ЗАВЕРШЕНА",
