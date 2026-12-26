@@ -209,6 +209,13 @@ func _run() -> void:
 	for line in (tamara_scene.get("lines", []) as Array):
 		if line is Dictionary:
 			tamara_text += str((line as Dictionary).get("text", "")) + "\\n"
+	var denis_scene: Dictionary = DialoguesScript.talk_scene(4, "Denis", main._state)
+	var denis_text: String = ""
+	for line in (denis_scene.get("lines", []) as Array):
+		if line is Dictionary:
+			denis_text += str((line as Dictionary).get("text", "")) + "\\n"
+	check(denis_text.contains("девятнадцатого") and denis_text.contains("двадцатое"), "Денис различает выход 19-го и проверку света 20-го")
+	check(not denis_text.contains("свет включили до выхода"), "у Дениса убрана двусмысленная формулировка")
 	check(not tamara_text.contains("похудел"), "реплика Тамары не комментирует внешность")
 	check(tamara_text.contains("не обещай, что решишь за Воронцова"), "Тамара не требует от Егора невозможного обещания")
 
