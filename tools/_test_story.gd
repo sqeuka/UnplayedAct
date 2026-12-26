@@ -450,7 +450,9 @@ func _run() -> void:
 	ending_state.add_evidence("ST04-07")
 	ending_state.set_flag("folder_privacy", "redacted")
 	ending_report = ending_state.ending_report()
-	check(bool(ending_report["SECRET"]["available"]), "секретный финал открывается при выполнении всех условий")
+	check(bool(ending_report["SECRET"]["available"]), "секретный финал открывается при выполнении всех условий и вымаранных именах")
+	ending_state.set_flag("folder_privacy", "minimal")
+	check(bool(ending_state.ending_report()["SECRET"]["available"]), "секретный финал допускает папку без чужих показаний")
 	ending_state.set_flag("folder_privacy", "open")
 	check(not bool(ending_state.ending_report()["SECRET"]["available"]), "секретный финал закрывается при раскрытых именах")
 
