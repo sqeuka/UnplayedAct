@@ -2563,8 +2563,8 @@ func _after_secret_coda(_result: Dictionary) -> void:
 func _ending_notes(ending_id: String) -> Array[String]:
 	var out: Array[String] = []
 	var privacy: String = str(_state.get_flag("folder_privacy", "open"))
-	if ending_id in ["A", "B", "C", "SECRET"]:
-		var dispute: String = str(_state.get_flag("da07r_dispute", ""))
+	var dispute: String = str(_state.get_flag("da07r_dispute", ""))
+	if ending_id in ["A", "B"]:
 		if dispute == "dispute":
 			out.append("DA-07-R оспорена: приложения 05 и 06 внесены в расхождения.")
 		elif dispute == "accept":
@@ -2582,18 +2582,18 @@ func _ending_notes(ending_id: String) -> Array[String]:
 			out.append("Запись в папку не приложена — только документы и мои показания.")
 		else:
 			out.append("Записи в папке нет: она осталась в телефоне.")
-	if ending_id == "B":
-		if privacy == "open":
-			out.append("Закрытая передача не спрятала имена: свидетели узнали об этом и говорили с оглядкой.")
-		elif privacy == "redacted":
-			out.append("Показания остались в папке без имён и должностей; свидетели не оказались в публичном поле.")
-		else:
-			out.append("Чужие показания не вошли в папку. В деле остались только документы и слова Егора.")
+	if ending_id == "B" and privacy == "redacted":
+		out.append("Показания остались в папке без имён и должностей; свидетели не оказались в публичном поле.")
+	if ending_id == "C":
+		out.append("Итоговая папка не передана: подписан только лист несогласия.")
+		if dispute == "dispute":
+			out.append("Возражение против DA-07-R остаётся в деле.")
+	if ending_id == "SECRET":
+		out.append("Итоговая папка не подписана и не передана. Свидетельские материалы остались вне публичного обращения.")
 	if ending_id == "E":
-		var dispute_e: String = str(_state.get_flag("da07r_dispute", ""))
-		if dispute_e == "dispute":
+		if dispute == "dispute":
 			out.append("Оспоренная DA-07-R осталась в деле рядом с подписанной ведомостью.")
-		elif dispute_e == "accept":
+		elif dispute == "accept":
 			out.append("DA-07-R осталась единственной действующей редакцией.")
 	return out
 
@@ -2606,7 +2606,7 @@ func _ending_epilogue_extra(ending_id: String) -> Array[String]:
 			out.append("Копия записи осталась у Алины. Она спрашивает, что с ней делать. Ты пожимаешь плечами.")
 		else:
 			out.append("Копия записи осталась у Алины. Она спрашивает: оставить её у себя или передать официально?")
-	if ending_id in ["A", "B", "C", "SECRET"] and str(_state.get_flag("folder_privacy", "open")) == "open":
+	if ending_id == "A" and str(_state.get_flag("folder_privacy", "open")) == "open":
 		out.append("Денис и Павел потом созванивались. Разговор вышел короткий.")
 	if ending_id == "SECRET":
 		out.append("Открытка Корнеева осталась у Елены. Адреса ты так и не узнал.")
