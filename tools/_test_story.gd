@@ -434,7 +434,6 @@ func _run() -> void:
 	check(e_option.size() == 1 and str(e_option[0].get("text", "")).contains("без приложений 05 и 06"), "финал E заранее предупреждает об исключённых приложениях")
 	ending_state.set_flag("da07r_dispute", "dispute")
 	check(main._ending_choice_prompt().contains("отсутствуют приложения 05") and main._ending_choice_prompt().contains("06 (письмо Корнеева)"), "перед финальным выбором раскрывается состав пятистраничной DA-07-R")
-	ending_state.set_flag("da07r_dispute", "dispute")
 	check(main._ending_choice_prompt().contains("возражение останется в деле"), "перед финальным выбором объясняется судьба ранее поданного возражения")
 	ending_state.set_flag("da07r_dispute", "accept")
 	check(main._ending_choice_prompt().contains("отдельного возражения в деле нет"), "перед финальным выбором объясняется отсутствие возражения")
