@@ -420,6 +420,7 @@ func _run() -> void:
 	_validate_scene(CinematicsScript.secret_coda_scene(state), "secret_coda")
 	var secret_scene_text := str(CinematicsScript.secret_coda_scene(state).get("lines", []))
 	check(secret_scene_text.contains("заранее отправил Виктору, Денису и Елене") and secret_scene_text.contains("Никто не обещал прийти"), "секретная читка объясняет, как актёры получили приглашение и пришли добровольно")
+	check(secret_scene_text.contains("Мать. Ты подписал?") and secret_scene_text.contains("Сын. А мы будем жить."), "сама пьеса полностью разыгрывается в кинематографической сцене")
 
 	print("== 7. Условия финалов ==")
 	var ending_state = StateScript.new()
@@ -453,6 +454,7 @@ func _run() -> void:
 	check(c_last_frame.contains("остаётся видимой") and not c_last_frame.contains("вычёркивают"), "последний кадр C не противоречит сохранению фамилии в ведомости")
 	check(e_text.contains("трудный для последующего пересмотра") and not e_text.contains("необратимый"), "финал E не называет подпись юридически необратимой")
 	check(secret_text.contains("не чтобы назвать всех участников") and not secret_text.contains("схема видна целиком"), "секретный финал ограничивает выводы уровнем подтверждённых документов")
+	check(not secret_text.contains("Мать.") and not secret_text.contains("Сын.") and secret_text.contains("Итоговую папку я не передаю"), "отчёт секретного финала не повторяет уже сыгранную читку и фиксирует отказ от передачи папки")
 	ending_state.set_flag("folder_privacy", "open")
 	ending_state.set_flag("folder_recording", "attached")
 	ending_state.set_flag("da07r_dispute", "dispute")
