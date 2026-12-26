@@ -380,6 +380,8 @@ func _run() -> void:
 		if item is Dictionary and str((item as Dictionary).get("name", "")) == "NikitaNote":
 			nikita_note = item
 	check(nikita_note.get("requires_flags", []).has("nikita_contact_requested"), "сообщение о Никите появляется только после запроса посреднику")
+	var nikita_note_text: String = " ".join(PackedStringArray(nikita_note.get("lines", [])))
+	check(nikita_note_text.contains("независимая запись о сезонном найме"), "подтверждение Никиты опирается на отдельную запись, а не только на слова посредника")
 	check(not StoryScript.day(7).get("required", []).has("NIKITA-ALIVE"), "секретное подтверждение не является обязательной уликой финального дня")
 	var day5_items: Array = StoryScript.day(5).get("items", [])
 	var vetrov_request_item: Dictionary = {}
