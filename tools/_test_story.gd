@@ -212,6 +212,15 @@ func _run() -> void:
 	for day in [3, 4, 5, 6]:
 		var outs: Dictionary = CinematicsScript.day_outro(day, state)
 		check(not outs.is_empty() and outs.get("lines", []).size() > 2, "вечерний крючок дня %d" % day)
+
+	var day4_outro: Dictionary = CinematicsScript.day_outro(4, state)
+	var day4_outro_text: String = ""
+	for line in (day4_outro.get("lines", []) as Array):
+		if line is Dictionary:
+			day4_outro_text += str((line as Dictionary).get("text", "")) + "\\n"
+	check(day4_outro_text.contains("после той истории у служебного двора"), "Чистов не путает день происшествия")
+	check(not day4_outro_text.contains("вчера... упали"), "в вечерней сцене нет ошибки по хронологии")
+	check(not day4_outro_text.contains("не слышу шагов"), "уход Чистова остаётся физически понятным")
 	var rec: Dictionary = CinematicsScript.recording_scene()
 	check(rec.get("cast", []) == ["vorontsov", "chistov"], "запись: Воронцов и Чистов в кадре")
 	var rec_text: String = " ".join(PackedStringArray(_scene_texts(rec)))
