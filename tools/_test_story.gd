@@ -7,6 +7,7 @@ const CastScript: GDScript = preload("res://scripts/game/cast.gd")
 const CinematicsScript: GDScript = preload("res://scripts/game/cinematics.gd")
 const DialoguesScript: GDScript = preload("res://scripts/game/dialogues.gd")
 const StoryScript: GDScript = preload("res://scripts/game/story.gd")
+const StateScript: GDScript = preload("res://scripts/core/state.gd")
 
 var fails: int = 0
 var oks: int = 0
@@ -418,7 +419,26 @@ func _run() -> void:
 	_validate_scene(CinematicsScript.hidden_room_scene(), "hidden_room")
 	_validate_scene(CinematicsScript.secret_coda_scene(state), "secret_coda")
 
-	print("== 7. Таймер выбора ==")
+	print("== 7. Условия финалов ==")
+	var ending_state = StateScript.new()
+	ending_state.new_game()
+	var ending_report: Dictionary = ending_state.ending_report()
+	for ending_id in ["A", "B", "C", "D", "E"]:
+		check(bool(ending_report[ending_id]["available"]), "обычный финал %s доступен как осознанный выбор" % ending_id)
+	check(not bool(ending_report["SECRET"]["available"]), "секретный финал закрыт без набора условий")
+	ending_state.set_flag("hidden_room_found", true)
+	ending_state.add_evidence("FIN-COPIES")
+	ending_state.add_evidence("NIKITA-ALIVE")
+	ending_state.add_evidence("KORNEEV-POST-0211")
+	ending_state.set_flag("elena_trust", true)
+	ending_state.add_evidence("ST04-07")
+	ending_state.set_flag("folder_privacy", "redacted")
+	ending_report = ending_state.ending_report()
+	check(bool(ending_report["SECRET"]["available"]), "секретный финал открывается при выполнении всех условий")
+	ending_state.set_flag("folder_privacy", "open")
+	check(not bool(ending_state.ending_report()["SECRET"]["available"]), "секретный финал закрывается при раскрытых именах")
+
+	print("== 8. Таймер выбора ==")
 	var lines: Array = [{
 		"choice": [
 			{"id": "a", "text": "Первый", "default": true},
