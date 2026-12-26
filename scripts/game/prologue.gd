@@ -72,6 +72,7 @@ var _dialogue_after: Callable = Callable()
 var _phase: String = "boot"
 var _resume_sent: bool = false
 var _reply_seen: bool = false
+var _morning_talk_done: bool = false
 var _menu_open: bool = false
 var _dialogue_open: bool = false
 var _dialogue_time: float = 0.0
@@ -544,6 +545,20 @@ func _on_item_activated(target: UAInteractable) -> void:
 func _talk_alina() -> void:
 	if _alina == null:
 		return
+	if _phase == "morning":
+		if not _reply_seen:
+			_start_dialogue("Алина", "portrait_alina", ["Алина: «Сначала прочитай сообщение. Потом решишь, во сколько выходить»."])
+		elif not _morning_talk_done:
+			_morning_talk_done = true
+			_start_dialogue("Алина", "portrait_alina", [
+				"Алина: «Встреча в восемь пятьдесят? До театра сорок минут, не опоздай».",
+				"Егор: «Успеваю. Напишу, когда доберусь».",
+				"Алина: «Шапку надень. И термос возьми, там чай».",
+				"Егор: «Взял. Напишу, как доеду».",
+			])
+		else:
+			_start_dialogue("Алина", "portrait_alina", ["Алина: «Термос не забудь. И напиши, как доедешь»."])
+		return
 	var pages: Array[String] = []
 	for context in _alina.context_lines():
 		if context != "":
@@ -618,6 +633,7 @@ func _start_sleep() -> void:
 
 func _start_morning() -> void:
 	_phase = "morning"
+	_morning_talk_done = false
 	_hud.set_objective("23 ДЕКАБРЯ · УТРО", "На телефон пришло сообщение. Посмотрите.")
 	_hud.set_clock("23 ДЕКАБРЯ · 07:38")
 	_hud.show_toast("Утро. На телефоне — новое сообщение.")
