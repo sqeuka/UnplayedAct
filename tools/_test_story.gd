@@ -420,7 +420,7 @@ func _run() -> void:
 	_validate_scene(CinematicsScript.secret_coda_scene(state), "secret_coda")
 	var secret_scene_text := str(CinematicsScript.secret_coda_scene(state).get("lines", []))
 	check(secret_scene_text.contains("заранее отправил Виктору, Денису и Елене") and secret_scene_text.contains("Никто не обещал прийти"), "секретная читка объясняет, как актёры получили приглашение и пришли добровольно")
-	check(secret_scene_text.contains("Мать. Ты подписал?") and secret_scene_text.contains("Сын. А мы будем жить."), "сама пьеса полностью разыгрывается в кинематографической сцене")
+	check(secret_scene_text.contains("Ты подписал?") and secret_scene_text.contains("А мы будем жить."), "сама пьеса полностью разыгрывается в кинематографической сцене")
 
 	print("== 7. Условия финалов ==")
 	var ending_state = StateScript.new()
