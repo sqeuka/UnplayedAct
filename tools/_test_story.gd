@@ -6,6 +6,7 @@ const L: GDScript = preload("res://scripts/game/layout.gd")
 const CastScript: GDScript = preload("res://scripts/game/cast.gd")
 const CinematicsScript: GDScript = preload("res://scripts/game/cinematics.gd")
 const DialoguesScript: GDScript = preload("res://scripts/game/dialogues.gd")
+const StoryScript: GDScript = preload("res://scripts/game/story.gd")
 
 var fails: int = 0
 var oks: int = 0
@@ -177,6 +178,20 @@ func _run() -> void:
 
 	print("== 6. Статические проверки сцен ==")
 	var state: UAState = main._state
+	print("== 6а. День 3: последовательность документов ==")
+	var day3: Dictionary = StoryScript.day(3)
+	check(StoryScript.start_minutes(3) == 10 * 60 + 20, "день 3 начинается с момента прибытия в архивную")
+	var day3_required: Array = day3.get("required", [])
+	for evidence_id in ["COPY-REQUEST-25", "PHONE-BACK", "INV-CLOSE-28-B", "OSPOR-25", "DA-07-COPIA-6P"]:
+		check(day3_required.has(evidence_id), "день 3 требует улику " + evidence_id)
+	check("запросите копию" in str(day3.get("objective", "")).to_lower(), "цель дня 3 показывает запрос копии")
+	check("оспарив" in str(day3.get("exit_hint", "")).to_lower(), "подсказка выхода напоминает об оспаривании")
+	var day3_intro: Dictionary = CinematicsScript.day_intro(3, state)
+	var day3_intro_text: String = " ".join(PackedStringArray(_scene_texts(day3_intro)))
+	check("сначала запросим копию" in day3_intro_text.to_lower(), "Алина предлагает правильный порядок действий")
+	check(not ("сначала врач" in day3_intro_text.to_lower()), "вступление не назначает повторный осмотр")
+	var tamara_day3_barks: Array[String] = CastScript.barks_for(3, "Tamara")
+	check(tamara_day3_barks.has("После осмотра — только суп."), "реплика Тамары ссылается на уже прошедший осмотр")
 	for day in range(2, 8):
 		var ins: Dictionary = CinematicsScript.day_intro(day, state)
 		check(not ins.is_empty() and ins.get("lines", []).size() > 2, "вступление дня %d" % day)
