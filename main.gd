@@ -1725,6 +1725,9 @@ func _day_talk(target: UAInteractable) -> bool:
 	# Реплика может требовать улику (например, ключ «касса» — только после старого плана).
 	var need: String = str(talk.get("requires_evidence", ""))
 	var requirement_met: bool = need == "" or _state.has_evidence(need)
+	for required_id in _to_string_array(talk.get("requires_all_evidence", [])):
+		if not _state.has_evidence(required_id):
+			requirement_met = false
 	if not requirement_met:
 		var hint_pages: Array[String] = _to_string_array(talk.get("requires_pages", []))
 		if not hint_pages.is_empty():
@@ -1732,7 +1735,7 @@ func _day_talk(target: UAInteractable) -> bool:
 	# Канонические дополнения по состоянию прохождения.
 	if _day == 3 and target.name == "Alina" and str(_state.get_flag("rec_action", "")) == "alina":
 		pages.append("Алина: «Копия у меня. Никуда не денется. Разбираться с ней я не буду — понадобится, отдашь».")
-	if _day == 5 and target.name == "Marina":
+	if _day == 5 and target.name == "Marina" and requirement_met:
 		pages.append("Марина: «Журнал сканирования, копия и запись выдачи — три взаимосвязанных элемента, а не три независимых источника. Вынут один лист — остальные это покажут».")
 	if _day == 6 and target.name == "Vorontsov" and _recording_can_be_cited():
 		pages.append("Воронцов: «Разговор — не документ. Там про пакеты и про плановую строку. Кто снимал — я не знаю».")
