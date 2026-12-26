@@ -2588,8 +2588,20 @@ func _ending_notes(ending_id: String) -> Array[String]:
 		out.append("Итоговая папка не передана: подписан только лист несогласия.")
 		if dispute == "dispute":
 			out.append("Возражение против DA-07-R остаётся в деле.")
+		elif dispute == "accept":
+			out.append("Ранее Егор решил не оспаривать DA-07-R; отдельного возражения в деле нет.")
+	if ending_id == "D":
+		out.append("Итоговая папка не подписана и не передана.")
+		if dispute == "dispute":
+			out.append("Ранее поданное возражение против DA-07-R остаётся в деле.")
+		elif dispute == "accept":
+			out.append("DA-07-R ранее не была оспорена; возражения в деле нет.")
 	if ending_id == "SECRET":
 		out.append("Итоговая папка не подписана и не передана. Свидетельские материалы остались вне публичного обращения.")
+		if dispute == "dispute":
+			out.append("Ранее поданное возражение против DA-07-R остаётся в деле.")
+		elif dispute == "accept":
+			out.append("DA-07-R ранее не была оспорена; возражения в деле нет.")
 	if ending_id == "E":
 		if dispute == "dispute":
 			out.append("Оспоренная DA-07-R осталась в деле рядом с подписанной ведомостью.")
