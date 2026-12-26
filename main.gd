@@ -1752,6 +1752,13 @@ func _day_talk(target: UAInteractable) -> bool:
 		if not _state.has_evidence("OSPOR-25"):
 			_start_dialogue("", "", ["Сначала зарегистрируй оспаривание подписи. Я не хочу, чтобы разговор заменил официальную запись."])
 			return true
+	if _day == 5 and target.name == "Marina":
+		if not _state.has_evidence("DA07-SCAN-2212"):
+			_start_dialogue("", "", ["Сначала изучи журнал сканирования: он показывает, сколько страниц было в исходном файле."])
+			return true
+		if not _state.has_evidence("DA07-ISSUE-2212"):
+			_start_dialogue("", "", ["Теперь найди отдельную запись выдачи. Она подтверждает, кому передали полный комплект на проверку."])
+			return true
 	var talks: Dictionary = _day_data.get("talks", {})
 	if not talks.has(target.name):
 		return false
@@ -1767,8 +1774,6 @@ func _day_talk(target: UAInteractable) -> bool:
 	# Канонические дополнения по состоянию прохождения.
 	if _day == 3 and target.name == "Alina" and str(_state.get_flag("rec_action", "")) == "alina":
 		pages.append("Алина: «Копия у меня. Никуда не денется. Разбираться с ней я не буду — понадобится, отдашь».")
-	if _day == 5 and target.name == "Marina":
-		pages.append("Марина: «Журнал сканирования, копия и запись выдачи — три взаимосвязанных элемента, а не три независимых источника. Вынут один лист — остальные это покажут».")
 	if _day == 6 and target.name == "Vorontsov" and _recording_can_be_cited():
 		pages.append("Воронцов: «Разговор — не документ. Там про пакеты и про плановую строку. Кто снимал — я не знаю».")
 	if _day == 6 and target.name == "Vorontsov" and _state.has_flag("marina_saw_recording") and not _recording_can_be_cited():
