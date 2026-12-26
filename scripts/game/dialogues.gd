@@ -166,9 +166,9 @@ static func _gushchin_d4() -> Dictionary:
 	var L: Array = []
 	L.append(C._n("Гущин сидит за постом. На столе — журнал, кружка и связка ключей."))
 	L.append(C._l("egor", "neutral", "Вы говорили, что в октябре приходила внешняя группа?"))
-	L.append(C._l("gushchin", "neutral", "Приходили. Записал организацию и время. Один попросил фамилию не писать."))
+	L.append(C._l("gushchin", "neutral", "Девятнадцатого октября приходили. Я записал организацию, время и число посетителей. Один попросил не вносить его фамилию."))
 	L.append(C._l("egor", "neutral", "Вы согласились?"))
-	L.append(C._l("gushchin", "neutral", "Записал, что он от такой-то организации. Не фамилию. Тогда это показалось обычной просьбой."))
+	L.append(C._l("gushchin", "neutral", "В журнале осталась организация, но не его фамилия. Тогда мне показалось, что это обычная просьба представителя группы."))
 	L.append(C._choice("Гущин крутит ключи на связке.", [
 		C._opt("fact", "«Что ещё было в журнале?»", "fact", "fact", [], "", true),
 		C._opt("empathy", "«Вы не хотите в это лезть. Понимаю.»", "empathy", "empathy", [C._trust("gushchin", 1)], "Гущин чуть расслабляет плечи."),
@@ -185,7 +185,7 @@ static func _gushchin_d4() -> Dictionary:
 	L.append(C._l("gushchin", "serious", "Обязан. Только я не полиция. И вы не следователь."))
 	L.append(C._goto("merge"))
 	L.append(C._label("merge"))
-	L.append(C._l("egor", "neutral", "Вы помните, кто это был?"))
+	L.append(C._l("egor", "neutral", "Вы помните его лицо или хотя бы должность?"))
 	L.append(C._l("gushchin", "neutral", "Лицо — смутно. Имя не назвал. Чистов? Не знаю. Не буду гадать."))
 	L.append(C._l("egor", "neutral", "Спасибо."))
 	L.append(C._l("gushchin", "neutral", "И это... если спросят — я тебе ничего не говорил. Я просто журнал вёл."))
@@ -525,7 +525,7 @@ static func _alina_d3(state: UAState) -> Dictionary:
 static func _tamara_d4() -> Dictionary:
 	var L: Array = []
 	L.append(C._n("Кухня. Тамара Петровна ставит передо мной тарелку."))
-	L.append(C._l("tamara", "neutral", "Ешь. Ты за эту неделю похудел, а до переезда ещё дожить надо."))
+	L.append(C._l("tamara", "neutral", "Ешь хоть немного. За эту неделю ты почти всё оставляешь нетронутым, а день ещё длинный."))
 	L.append(C._l("egor", "neutral", "Спасибо. Я не голоден."))
 	L.append(C._l("tamara", "serious", "Это не ответ. Ешь."))
 	L.append(C._n("Я беру ложку. Она садится напротив."))
@@ -533,12 +533,12 @@ static func _tamara_d4() -> Dictionary:
 	L.append(C._l("egor", "neutral", "А если передача задержится?"))
 	L.append(C._l("tamara", "serious", "Тогда у людей декабрь без денег. Ты ведь там что-то выясняешь. Я не спрашиваю, что. Я одно скажу: тут работают люди. Не все виноваты, что наверху решили."))
 	L.append(C._choice("Она смотрит на меня поверх чашки.", [
-		C._opt("promise", "«Я постараюсь, чтобы люди получили своё.»", "support", "promise", [C._trust("tamara", 1)], "", true),
+		C._opt("promise", "«Я постараюсь не дать задержать расчёт без причины.»", "support", "promise", [C._trust("tamara", 1)], "", true),
 		C._opt("ask", "«Вы знаете, что в архиве не хватает двух листов?»", "fact", "ask", [], ""),
 		C._opt("silent", "«Я не знаю, чем это закончится.»", "silent", "silent", [C._trust("tamara", -1)], ""),
 	], {"timeout": "promise"}))
 	L.append(C._label("promise"))
-	L.append(C._l("tamara", "soft", "Постарайся. Только не обещай того, чего не можешь."))
+	L.append(C._l("tamara", "soft", "Постарайся. Только не обещай за Воронцова — он решает, когда платить."))
 	L.append(C._l("egor", "neutral", "Хорошо."))
 	L.append(C._goto("merge"))
 	L.append(C._label("ask"))
@@ -558,11 +558,11 @@ static func _nadezhda_d4() -> Dictionary:
 	var L: Array = []
 	L.append(C._n("Надежда Григорьевна моет пол у стены. Ведро и швабра — как всегда."))
 	L.append(C._l("egor", "neutral", "Вы давно здесь работаете?"))
-	L.append(C._l("nadezhda", "neutral", "Двадцать второй год. При трёх директорах."))
+	L.append(C._l("nadezhda", "neutral", "Двадцать второй год в этом здании. При трёх директорах."))
 	L.append(C._l("egor", "neutral", "И не боитесь, что театр закроют?"))
 	L.append(C._l("nadezhda", "serious", "Боюсь. Только не театра. Я боюсь, что скажут: «Надежда, ты тут последняя, подпиши»."))
 	L.append(C._l("egor", "neutral", "Вас тоже просили подписать?"))
-	L.append(C._l("nadezhda", "neutral", "Меня просили подписать акт уборки. Я подписала. А что там было, не смотрела."))
+	L.append(C._l("nadezhda", "neutral", "Мне дали акт уборки в конце смены. Я подписала, что мой участок убран. Технические приложения к нему я не видела."))
 	L.append(C._choice("Она выжимает тряпку.", [
 		C._opt("empathy", "«Я не хочу, чтобы вы из-за меня попали под проверку.»", "empathy", "empathy", [C._trust("nadezhda", 1)], "", true),
 		C._opt("fact", "«Кто ещё подписывал такие акты?»", "fact", "fact", [], ""),
@@ -573,10 +573,10 @@ static func _nadezhda_d4() -> Dictionary:
 	L.append(C._l("egor", "neutral", "Не назову."))
 	L.append(C._goto("merge"))
 	L.append(C._label("fact"))
-	L.append(C._l("nadezhda", "neutral", "Все. Кто же откажется?"))
+	L.append(C._l("nadezhda", "neutral", "Не знаю фамилий. Я видела только, что такие листы приносили и другим сменам. Кто именно и что подписывал — не спрашивала."))
 	L.append(C._goto("merge"))
 	L.append(C._label("press"))
-	L.append(C._l("nadezhda", "serious", "Я тридцать лет подписываю, чтобы никто не заметил. Не учи меня."))
+	L.append(C._l("nadezhda", "serious", "Я двадцать два года сдаю уборку по журналу. Не надо делать вид, будто я не понимаю, что подпись значит."))
 	L.append(C._l("egor", "neutral", "Простите."))
 	L.append(C._label("merge"))
 	L.append(C._l("nadezhda", "neutral", "Иди. И под ноги смотри, я помыла."))
