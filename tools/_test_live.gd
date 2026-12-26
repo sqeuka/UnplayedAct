@@ -266,7 +266,7 @@ func _run() -> void:
 	var before_deadline: int = main._minutes
 	main._minutes = 14 * 60
 	main._check_deadline()
-	check(not main._late, "проверка DA-07 до 14:00 закрывает свой дедлайн независимо от вечерней записи")
+	check(not main._late, "проверка DA-07 к 14:00 закрывает свой дедлайн независимо от вечерней записи")
 	main._minutes = before_deadline
 	main._refresh_hud()
 	act("Nadezhda")
