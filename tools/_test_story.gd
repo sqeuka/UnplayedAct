@@ -218,6 +218,11 @@ func _run() -> void:
 	var pavel_scene_text: String = " ".join(PackedStringArray(_scene_texts(DialoguesScript.talk_scene(4, "Pavel", state))))
 	check("А я её изменил" in pavel_scene_text, "Павел признаёт изменение записи, а не подписание акта")
 	check(not ("А я подписал" in pavel_scene_text), "сцена Павла не противоречит его отрицанию подписи")
+	var had_pavel_recording: bool = state.has_flag("pavel_saw_recording")
+	state.set_flag("pavel_saw_recording", true)
+	var pavel_recording_text: String = " ".join(PackedStringArray(_scene_texts(DialoguesScript.talk_scene(4, "Pavel", state))))
+	check("Ты в тот вечер что-то показывал" in pavel_recording_text, "Павел учитывает, что Егор показывал ему запись")
+	state.set_flag("pavel_saw_recording", had_pavel_recording)
 	for day in range(2, 8):
 		var ins: Dictionary = CinematicsScript.day_intro(day, state)
 		check(not ins.is_empty() and ins.get("lines", []).size() > 2, "вступление дня %d" % day)
