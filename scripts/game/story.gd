@@ -203,7 +203,7 @@ const DAYS: Dictionary = {
 			"VIKTOR-REPORT": "Поговорить с Виктором",
 			"KORNEEV-LETTER": "Поговорить с Еленой (письмо, план)",
 			"LVOV-RECEIPT": "Поговорить со Львом",
-			"MARINA-CONFRONT": "Поговорить с Мариной о седьмом листе",
+			"MARINA-CONFRONT": "Сопоставить копию с титульным листом 01",
 		},
 		"finish": "exit",
 		"items": [
