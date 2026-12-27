@@ -4,8 +4,13 @@ extends SceneTree
 
 const Save: GDScript = preload("res://scripts/core/save_file.gd")
 
-var _had_save: bool = false
-var _backup_text: String = ""
+const SAVE_ARTIFACTS: Array[String] = [
+	"user://save.json",
+	"user://save.json.tmp",
+	"user://save.json.bak",
+]
+
+var _original_files: Dictionary = {}
 var _fails: int = 0
 var _oks: int = 0
 
@@ -19,24 +24,29 @@ func _check(condition: bool, message: String) -> void:
 
 
 func _protect_save() -> void:
-	_had_save = FileAccess.file_exists("user://save.json")
-	if _had_save:
-		var file: FileAccess = FileAccess.open("user://save.json", FileAccess.READ)
+	_original_files.clear()
+	for path in SAVE_ARTIFACTS:
+		if not FileAccess.file_exists(path):
+			_original_files[path] = null
+			continue
+		var file: FileAccess = FileAccess.open(path, FileAccess.READ)
 		if file != null:
-			_backup_text = file.get_as_text()
+			_original_files[path] = file.get_as_text()
 			file.close()
 	Save.clear()
 
 
 func _restore_save() -> void:
-	if _had_save:
-		var file: FileAccess = FileAccess.open("user://save.json", FileAccess.WRITE)
-		if file != null:
-			file.store_string(_backup_text)
-			file.flush()
-			file.close()
-	else:
-		Save.clear()
+	for path in SAVE_ARTIFACTS:
+		if FileAccess.file_exists(path):
+			DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
+		var original: Variant = _original_files.get(path, null)
+		if original is String:
+			var file: FileAccess = FileAccess.open(path, FileAccess.WRITE)
+			if file != null:
+				file.store_string(original)
+				file.flush()
+				file.close()
 
 
 func _initialize() -> void:
@@ -84,6 +94,21 @@ func _run() -> void:
 	_check(int(recovered.get("day", 0)) == 3, "резервная копия восстанавливается после прерывания")
 	_check(FileAccess.file_exists("user://save.json"), "восстановленный файл возвращён на место")
 	_check(not FileAccess.file_exists("user://save.json.bak"), "резервная копия переименована при восстановлении")
+
+	# Очистка новой игры должна убрать основной, временный и резервный файлы.
+	var stale_temp: FileAccess = FileAccess.open("user://save.json.tmp", FileAccess.WRITE)
+	if stale_temp != null:
+		stale_temp.store_string("unfinished")
+		stale_temp.close()
+	var stale_backup: FileAccess = FileAccess.open("user://save.json.bak", FileAccess.WRITE)
+	if stale_backup != null:
+		stale_backup.store_string(JSON.stringify(sample))
+		stale_backup.close()
+	Save.clear()
+	_check(not FileAccess.file_exists("user://save.json"), "clear удаляет основное сохранение")
+	_check(not FileAccess.file_exists("user://save.json.tmp"), "clear удаляет незавершённый временный файл")
+	_check(not FileAccess.file_exists("user://save.json.bak"), "clear удаляет устаревшую резервную копию")
+	_check(Save.read().is_empty(), "после clear старое сохранение не восстанавливается")
 	_restore_save()
 	print("SAVE TEST: ok=%d fails=%d" % [_oks, _fails])
 	quit(0 if _fails == 0 else 1)
