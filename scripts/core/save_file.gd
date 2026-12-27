@@ -146,6 +146,8 @@ static func _validate(raw: Dictionary) -> Dictionary:
 	out["used"] = _strings(raw.get("used", []))
 	out["taken"] = _strings(raw.get("taken", []))
 	out["player"] = _player_pos(raw.get("player", []))
+	var npc_state: Variant = raw.get("npc_state", {})
+	out["npc_state"] = (npc_state as Dictionary).duplicate(true) if npc_state is Dictionary else {}
 	# state: улики и знакомые — только строки, чтобы старые/ручные сохранения не роняли сцену.
 	var evidence: Array[String] = []
 	for entry in (state.get("evidence", []) as Array):
