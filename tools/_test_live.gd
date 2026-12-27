@@ -239,13 +239,17 @@ func _run() -> void:
 	act("ExitDoor")
 	check(main._finished, "смена закрыта")
 	check(main._hud.is_report_open(), "отчёт дня 1 открыт")
+	check(UASaveFile.read().get("day", 0) == 1, "checkpoint дня 1 остаётся доступен на экране итогов")
 	close_report()
 	await create_timer(2.4).timeout
+	check(main._day == 2 and main._vn.is_open(), "переход дня 2 запустил вступление")
+	check(UASaveFile.read().get("day", 0) == 1, "во время вступления не перезаписываем checkpoint предыдущего дня")
 	print("== 3. День 2: DA-07, ключ, запись, погоня ==")
 	check(main._day == 2, "наступил день 2 (сейчас %d)" % main._day)
 	check(main._deadline == 14 * 60 and main._deadline_text == "сдать DA-07", "дедлайн 14:00 «сдать DA-07»")
 	check(main._vn.is_open(), "вступление дня 2 — VN")
 	drain()
+	check(UASaveFile.read().get("day", 0) == 2, "новый день сохранён только после завершения вступления")
 	for nm in ["DA07Lists", "DA07Access", "DA07Dates", "AdminDoor"]:
 		var it: UAInteractable = main._find_item(nm)
 		check(it != null and not it.is_hidden(), "объект дня 2: %s" % nm)
