@@ -384,6 +384,7 @@ func _run() -> void:
 	check(nikita_note.get("requires_flags", []).has("nikita_contact_requested"), "сообщение о Никите появляется только после запроса посреднику")
 	var nikita_note_text: String = " ".join(PackedStringArray(nikita_note.get("lines", [])))
 	check(nikita_note_text.contains("независимая запись о сезонном найме") and nikita_note_text.contains("устроился на сезонную работу"), "подтверждение Никиты опирается на отдельную запись о его новом найме")
+	check(nikita_note_text.contains("не объясняет, почему он прекратил выходить на смены") and not nikita_note_text.contains("по собственной инициативе"), "ответ TEMP-11 не выдаёт факт нового найма за объяснение прежнего ухода Никиты")
 	check(not StoryScript.day(7).get("required", []).has("NIKITA-ALIVE"), "секретное подтверждение не является обязательной уликой финального дня")
 	var day5_items: Array = StoryScript.day(5).get("items", [])
 	var vetrov_request_item: Dictionary = {}
