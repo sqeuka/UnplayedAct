@@ -36,12 +36,46 @@ static func read() -> Dictionary:
 
 ## Записать сохранение. false — файл открыть не удалось.
 static func write(data: Dictionary) -> bool:
-	var file: FileAccess = FileAccess.open(PATH, FileAccess.WRITE)
+	# Не перезаписываем единственный рабочий файл напрямую: при аварийном
+	# завершении процесса сохранение останется либо старым, либо новым.
+	const temp_path: String = "user://save.json.tmp"
+	const backup_path: String = "user://save.json.bak"
+	var file: FileAccess = FileAccess.open(temp_path, FileAccess.WRITE)
 	if file == null:
 		return false
 	file.store_string(JSON.stringify(data))
+	file.flush()
+	var write_error: Error = file.get_error()
 	file.close()
+	if write_error != OK:
+		_remove_file(temp_path)
+		return false
+
+	var save_abs: String = ProjectSettings.globalize_path(PATH)
+	var temp_abs: String = ProjectSettings.globalize_path(temp_path)
+	var backup_abs: String = ProjectSettings.globalize_path(backup_path)
+	if FileAccess.file_exists(PATH):
+		_remove_file(backup_path)
+		var backup_error: Error = DirAccess.rename_absolute(save_abs, backup_abs)
+		if backup_error != OK:
+			_remove_file(temp_path)
+			return false
+
+	var commit_error: Error = DirAccess.rename_absolute(temp_abs, save_abs)
+	if commit_error != OK:
+		# Если новый файл не удалось поставить на место, возвращаем предыдущий.
+		if FileAccess.file_exists(backup_path):
+			DirAccess.rename_absolute(backup_abs, save_abs)
+		_remove_file(temp_path)
+		return false
+
+	_remove_file(backup_path)
 	return true
+
+
+static func _remove_file(path: String) -> void:
+	if FileAccess.file_exists(path):
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
 
 
 ## Удалить сохранение (новая игра, конец смены).
