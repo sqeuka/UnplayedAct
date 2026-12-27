@@ -283,7 +283,7 @@ func _run() -> void:
 	check(is_equal_approx(float(live_save.get("clock_real", -1.0)), 7.7), "автосохранение фиксирует дробную часть игрового времени")
 	check(is_equal_approx(float(live_save.get("idle_time", -1.0)), 12.2), "автосохранение фиксирует накопитель простоя")
 	var npc_saved: Dictionary = live_save.get("npc_state", {})
-	check(npc_probe != null and npc_saved.has(npc_probe.name), "автосохранение содержит состояние активного NPC")
+	check(npc_probe != null and npc_saved.has(str(npc_probe.name)), "автосохранение содержит состояние активного NPC")
 	if npc_probe != null:
 		npc_probe.position = Vector2(100.0, 100.0)
 		npc_probe._station_index = 0
