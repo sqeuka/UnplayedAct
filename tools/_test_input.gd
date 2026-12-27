@@ -15,23 +15,32 @@ const SAVE_ARTIFACTS: Array[String] = [
 ]
 var _original_save_artifacts: Dictionary = {}
 
+
 func _protect_save() -> void:
-	_had_user_save = FileAccess.file_exists("user://save.json")
-	if not _had_user_save:
-		return
-	var file: FileAccess = FileAccess.open("user://save.json", FileAccess.READ)
-	if file != null:
-		_backup_text = file.get_as_text()
-		file.close()
-	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://save.json"))
+	_original_save_artifacts.clear()
+	for path in SAVE_ARTIFACTS:
+		if not FileAccess.file_exists(path):
+			_original_save_artifacts[path] = null
+			continue
+		var file: FileAccess = FileAccess.open(path, FileAccess.READ)
+		if file != null:
+			_original_save_artifacts[path] = file.get_as_text()
+			file.close()
+	UASaveFile.clear()
+
 
 func _restore_save() -> void:
-	if _had_user_save:
-		var file: FileAccess = FileAccess.open("user://save.json", FileAccess.WRITE)
-		if file != null:
-			file.store_string(_backup_text)
-			file.close()
-	elUASaveFile.clear()
+	for path in SAVE_ARTIFACTS:
+		if FileAccess.file_exists(path):
+			DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
+		var original: Variant = _original_save_artifacts.get(path, null)
+		if original is String:
+			var file: FileAccess = FileAccess.open(path, FileAccess.WRITE)
+			if file != null:
+				file.store_string(original)
+				file.flush()
+				file.close()
+
 
 func check(cond: bool, msg: String) -> void:
 	if cond:
@@ -85,8 +94,7 @@ func _initialize() -> void:
 
 func _run() -> void:
 	_protect_save()
-	if FileAccess.file_exists("user://save.json"):
-		DirAccess.remove_absolute(ProjectSettings.globalize_path("user://save.json"))
+	UASaveFile.clear()
 	SettingsScript.load_settings()
 	root.size = Vector2i(1280, 720)
 	main = load("res://scenes/main.tscn").instantiate()
