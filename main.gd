@@ -985,8 +985,31 @@ func _save_game() -> void:
 		"arrival_step": _arrival_step,
 		"day": _day,
 		"player": [_player.position.x, _player.position.y] if _player != null else [],
+		"npc_state": _npc_runtime_states(),
 	}
 	UASaveFile.write(data)
+
+
+## Снимки NPC по стабильному имени персонажа.
+func _npc_runtime_states() -> Dictionary:
+	var snapshots: Dictionary = {}
+	for npc in _npcs:
+		if npc == null or not npc.is_day_active():
+			continue
+		snapshots[npc.name] = npc.snapshot_runtime_state()
+	return snapshots
+
+
+func _restore_npc_runtime_states(raw: Variant) -> void:
+	if not (raw is Dictionary):
+		return
+	var snapshots: Dictionary = raw
+	for npc in _npcs:
+		if npc == null or not npc.is_day_active():
+			continue
+		var snapshot: Variant = snapshots.get(npc.name, null)
+		if snapshot is Dictionary:
+			npc.restore_runtime_state(snapshot)
 
 
 func _used_names() -> Array[String]:
@@ -1031,6 +1054,7 @@ func _load_game() -> bool:
 	# Сначала пересобираем объекты текущего дня, затем восстанавливаем их used/taken.
 	# Иначе динамические предметы ещё не существуют и их состояние теряется.
 	_restore_day_state()
+	_restore_npc_runtime_states(data.get("npc_state", {}))
 	for used_name in _to_string_array(data.get("used", [])):
 		var used_item: UAInteractable = _find_item(used_name)
 		if used_item != null:
