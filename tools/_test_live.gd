@@ -255,6 +255,7 @@ func _run() -> void:
 	main._player.velocity = Vector2.ZERO
 	var day_item_before_save: UAInteractable = main._find_item("DA07Lists")
 	check(day_item_before_save != null, "динамический предмет дня создан до сохранения")
+	check(not main._state.has_evidence("DA07-7P"), "проверка динамического used не опирается на улику")
 	if day_item_before_save != null:
 		check(not day_item_before_save.repeatable, "дневной документ по умолчанию не теряет отметку прочтения")
 		check(not day_item_before_save.used, "новый динамический документ ещё не отмечен")
@@ -307,6 +308,7 @@ func _run() -> void:
 		check(npc_probe._talk_count == 4, "загрузка возвращает счётчик реплик NPC")
 	var day_item_after_load: UAInteractable = main._find_item("DA07Lists")
 	check(day_item_after_load != null and day_item_after_load.used, "состояние динамического предмета восстанавливается после пересоздания объектов дня")
+	check(not main._state.has_evidence("DA07-7P"), "отметка документа восстановлена отдельно от улики")
 	check(is_equal_approx(main._clock_real, 7.7) and is_equal_approx(main._idle_time, 12.2), "загрузка возвращает оба дробных таймера")
 	var before_resume_tick: int = main._minutes
 	main._process(0.31)
