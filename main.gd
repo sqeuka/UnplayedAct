@@ -1015,8 +1015,11 @@ func _restore_npc_runtime_states(raw: Variant) -> void:
 func _used_names() -> Array[String]:
 	var names: Array[String] = []
 	for item in _interactables:
-		if item != null and item.used:
-			names.append(item.name)
+		if item != null and item.used and not names.has(str(item.name)):
+			names.append(str(item.name))
+	for item in _day_items:
+		if item != null and item.used and not names.has(str(item.name)):
+			names.append(str(item.name))
 	return names
 
 
@@ -1714,7 +1717,7 @@ func _spawn_day_item(entry: Dictionary) -> UAInteractable:
 	item.portrait_slot = str(entry.get("portrait", ""))
 	item.marker_offset = float(entry.get("marker", 34.0))
 	item.sound = str(entry.get("sound", "paper"))
-	item.repeatable = true
+	item.repeatable = bool(entry.get("repeatable", false))
 	if item.evidence_id != "" and _state.has_evidence(item.evidence_id):
 		item.used = true
 	item.activated.connect(_on_item_activated)
