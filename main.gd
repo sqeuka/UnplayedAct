@@ -30,6 +30,7 @@ const L: GDScript = preload("res://scripts/game/layout.gd")
 const OBJECTIVE_TOTAL: int = 3
 const CLOCK_START_MINUTES: int = 16 * 60 + 20
 const CLOCK_STEP_MINUTES: int = 2
+const AUTOSAVE_INTERVAL_SECONDS: float = 5.0
 ## Автосохранение смены: продолжение доступно из стартового меню.
 const SAVE_PATH: String = "user://save.json"
 
@@ -56,6 +57,7 @@ var _transfer_zone: UAInteractable = null
 var _delivered_visuals: Array[Node2D] = []
 var _minutes: int = CLOCK_START_MINUTES
 var _idle_time: float = 0.0
+var _autosave_time: float = 0.0
 var _time: float = 0.0
 var _finished: bool = false
 var _dialogue_open: bool = false
@@ -166,6 +168,10 @@ func _process(delta: float) -> void:
 		while _clock_real >= 8.0:
 			_clock_real -= 8.0
 			_advance_clock(1)
+		_autosave_time += delta
+		if _autosave_time >= AUTOSAVE_INTERVAL_SECONDS:
+			_autosave_time = 0.0
+			_save_game()
 	else:
 		_idle_time = 0.0
 	# Закрыли итоги смены — предлагаем начать новую.
@@ -965,6 +971,8 @@ func _save_game() -> void:
 		"delivered": _delivered_boxes,
 		"carrying": _carrying,
 		"minutes": _minutes,
+		"clock_real": _clock_real,
+		"idle_time": _idle_time,
 		"used": _used_names(),
 		"taken": _taken,
 		"arrival_step": _arrival_step,
@@ -1010,6 +1018,9 @@ func _load_game() -> bool:
 	_delivered_boxes = int(data.get("delivered", 0))
 	_carrying = int(data.get("carrying", 0))
 	_minutes = int(data.get("minutes", CLOCK_START_MINUTES))
+	_clock_real = clampf(float(data.get("clock_real", 0.0)), 0.0, 7.999999)
+	_idle_time = clampf(float(data.get("idle_time", 0.0)), 0.0, 44.999999)
+	_autosave_time = 0.0
 	for used_name in _to_string_array(data.get("used", [])):
 		var used_item: UAInteractable = _find_item(used_name)
 		if used_item != null:
@@ -1071,6 +1082,7 @@ func _reset_shift() -> void:
 	_late = false
 	_clock_real = 0.0
 	_idle_time = 0.0
+	_autosave_time = 0.0
 	_finished = false
 	_report_mode = ""
 	_last_bark_time = -100.0
@@ -1531,6 +1543,7 @@ func _start_day(day_number: int) -> void:
 	_late = false
 	_clock_real = 0.0
 	_idle_time = 0.0
+	_autosave_time = 0.0
 	_finished = false
 	_report_mode = ""
 	_last_bark_time = -100.0
