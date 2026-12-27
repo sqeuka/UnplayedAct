@@ -8,8 +8,12 @@ const SettingsScript: GDScript = preload("res://scripts/game/settings.gd")
 var fails: int = 0
 var oks: int = 0
 var main: Node = null
-var _had_user_save: bool = false
-var _backup_text: String = ""
+const SAVE_ARTIFACTS: Array[String] = [
+	"user://save.json",
+	"user://save.json.tmp",
+	"user://save.json.bak",
+]
+var _original_save_artifacts: Dictionary = {}
 
 func _protect_save() -> void:
 	_had_user_save = FileAccess.file_exists("user://save.json")
@@ -27,8 +31,7 @@ func _restore_save() -> void:
 		if file != null:
 			file.store_string(_backup_text)
 			file.close()
-	elif FileAccess.file_exists("user://save.json"):
-		DirAccess.remove_absolute(ProjectSettings.globalize_path("user://save.json"))
+	elUASaveFile.clear()
 
 func check(cond: bool, msg: String) -> void:
 	if cond:
