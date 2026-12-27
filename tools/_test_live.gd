@@ -250,6 +250,28 @@ func _run() -> void:
 	check(main._vn.is_open(), "вступление дня 2 — VN")
 	drain()
 	check(UASaveFile.read().get("day", 0) == 2, "новый день сохранён только после завершения вступления")
+	print("== 3. Автосохранение позиции и игровых часов ==")
+	main._player.position = Vector2(2200.0, 3000.0)
+	main._player.velocity = Vector2.ZERO
+	main._minutes = 9 * 60 + 15
+	main._clock_real = 7.5
+	main._idle_time = 12.0
+	main._autosave_time = 4.9
+	main._process(0.2)
+	var live_save: Dictionary = UASaveFile.read()
+	var live_pos: Array = live_save.get("player", [])
+	check(live_pos.size() >= 2 and is_equal_approx(float(live_pos[0]), 2200.0) and is_equal_approx(float(live_pos[1]), 3000.0), "периодическое автосохранение фиксирует позицию игрока")
+	check(is_equal_approx(float(live_save.get("clock_real", -1.0)), 7.7), "автосохранение фиксирует дробную часть игрового времени")
+	check(is_equal_approx(float(live_save.get("idle_time", -1.0)), 12.2), "автосохранение фиксирует накопитель простоя")
+	main._player.position = Vector2(100.0, 100.0)
+	main._clock_real = 0.0
+	main._idle_time = 0.0
+	check(main._load_game(), "сохранённое состояние можно восстановить без перезапуска сцены")
+	check(main._player.position.is_equal_approx(Vector2(2200.0, 3000.0)), "загрузка возвращает последнюю сохранённую позицию")
+	check(is_equal_approx(main._clock_real, 7.7) and is_equal_approx(main._idle_time, 12.2), "загрузка возвращает оба дробных таймера")
+	var before_resume_tick: int = main._minutes
+	main._process(0.31)
+	check(main._minutes == before_resume_tick + 1 and main._clock_real < 0.1, "после загрузки неполная минута продолжается ровно один раз")
 	for nm in ["DA07Lists", "DA07Access", "DA07Dates", "AdminDoor"]:
 		var it: UAInteractable = main._find_item(nm)
 		check(it != null and not it.is_hidden(), "объект дня 2: %s" % nm)
