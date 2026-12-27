@@ -73,6 +73,17 @@ func _run() -> void:
 	_check((loaded.get("state", {}) as Dictionary).get("evidence", []).has("TEST-EVIDENCE"), "улики сохраняются")
 	_check(not FileAccess.file_exists("user://save.json.tmp"), "временный файл удалён после commit")
 	_check(not FileAccess.file_exists("user://save.json.bak"), "резервный файл удалён после commit")
+
+	# Имитируем аварийное завершение после переноса старого save в .bak.
+	Save.clear()
+	var recovery_file: FileAccess = FileAccess.open("user://save.json.bak", FileAccess.WRITE)
+	if recovery_file != null:
+		recovery_file.store_string(JSON.stringify(sample))
+		recovery_file.close()
+	var recovered: Dictionary = Save.read()
+	_check(int(recovered.get("day", 0)) == 3, "резервная копия восстанавливается после прерывания")
+	_check(FileAccess.file_exists("user://save.json"), "восстановленный файл возвращён на место")
+	_check(not FileAccess.file_exists("user://save.json.bak"), "резервная копия переименована при восстановлении")
 	_restore_save()
 	print("SAVE TEST: ok=%d fails=%d" % [_oks, _fails])
 	quit(0 if _fails == 0 else 1)
