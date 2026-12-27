@@ -1028,6 +1028,9 @@ func _load_game() -> bool:
 	_clock_real = clampf(float(data.get("clock_real", 0.0)), 0.0, 7.999999)
 	_idle_time = clampf(float(data.get("idle_time", 0.0)), 0.0, 44.999999)
 	_autosave_time = 0.0
+	# Сначала пересобираем объекты текущего дня, затем восстанавливаем их used/taken.
+	# Иначе динамические предметы ещё не существуют и их состояние теряется.
+	_restore_day_state()
 	for used_name in _to_string_array(data.get("used", [])):
 		var used_item: UAInteractable = _find_item(used_name)
 		if used_item != null:
@@ -1052,7 +1055,6 @@ func _load_game() -> bool:
 		if _camera != null:
 			_camera.global_position = UAIso.to_screen(saved_pos)
 			_camera.reset_smoothing()
-	_restore_day_state()
 	return true
 
 
