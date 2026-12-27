@@ -20,6 +20,16 @@ static func exists() -> bool:
 
 ## Прочитать и проверить сохранение. Пустой словарь — файла нет, он битый или продолжать нечего.
 static func read() -> Dictionary:
+	# Если процесс завершился между переносом старого файла и установкой
+	# нового, восстанавливаем предыдущую целую копию.
+	const backup_path: String = "user://save.json.bak"
+	if not FileAccess.file_exists(PATH) and FileAccess.file_exists(backup_path):
+		var restore_error: Error = DirAccess.rename_absolute(
+			ProjectSettings.globalize_path(backup_path),
+			ProjectSettings.globalize_path(PATH)
+		)
+		if restore_error != OK:
+			return {}
 	if not FileAccess.file_exists(PATH):
 		return {}
 	var file: FileAccess = FileAccess.open(PATH, FileAccess.READ)
