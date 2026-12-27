@@ -256,6 +256,7 @@ func _run() -> void:
 	var day_item_before_save: UAInteractable = main._find_item("DA07Lists")
 	check(day_item_before_save != null, "динамический предмет дня создан до сохранения")
 	if day_item_before_save != null:
+		check(not day_item_before_save.repeatable, "дневной документ по умолчанию не теряет отметку прочтения")
 		check(not day_item_before_save.used, "новый динамический документ ещё не отмечен")
 		day_item_before_save.mark_used()
 		check(day_item_before_save.used, "динамический документ отмечается после изучения")
