@@ -253,6 +253,10 @@ func _run() -> void:
 	print("== 3. Автосохранение позиции и игровых часов ==")
 	main._player.position = Vector2(2200.0, 3000.0)
 	main._player.velocity = Vector2.ZERO
+	var day_item_before_save: UAInteractable = main._find_item("DA07Lists")
+	check(day_item_before_save != null, "динамический предмет дня создан до сохранения")
+	if day_item_before_save != null:
+		day_item_before_save.used = true
 	main._minutes = 9 * 60 + 15
 	main._clock_real = 7.5
 	main._idle_time = 12.0
@@ -268,6 +272,8 @@ func _run() -> void:
 	main._idle_time = 0.0
 	check(main._load_game(), "сохранённое состояние можно восстановить без перезапуска сцены")
 	check(main._player.position.is_equal_approx(Vector2(2200.0, 3000.0)), "загрузка возвращает последнюю сохранённую позицию")
+	var day_item_after_load: UAInteractable = main._find_item("DA07Lists")
+	check(day_item_after_load != null and day_item_after_load.used, "состояние динамического предмета восстанавливается после пересоздания объектов дня")
 	check(is_equal_approx(main._clock_real, 7.7) and is_equal_approx(main._idle_time, 12.2), "загрузка возвращает оба дробных таймера")
 	var before_resume_tick: int = main._minutes
 	main._process(0.31)
