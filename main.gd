@@ -932,7 +932,8 @@ func _end_day() -> void:
 		lines.append("Дальше — %s: «%s»." % [StoryScript.date_label(_day + 1), StoryScript.title(_day + 1)])
 	for tail in _to_string_array(_day_data.get("report_tail", [])):
 		lines.append(tail)
-	_clear_save()
+	# Сохраняем checkpoint до фактического старта следующего дня.
+	# Если игра закроется на экране итогов, предыдущий день можно продолжить.
 	_hud.show_shift_report(str(_day_data.get("report_title", "ИТОГ ДНЯ · %s" % StoryScript.date_label(_day))), lines)
 	if _player != null:
 		_player.set_controls_enabled(false)
@@ -1556,11 +1557,19 @@ func _start_day(day_number: int) -> void:
 	_refresh_hud()
 	var intro_scene: Dictionary = CinematicsScript.day_intro(_day, _state)
 	if not intro_scene.is_empty():
-		_play_vn_scene(intro_scene)
+		_play_vn_scene(intro_scene, _on_day_intro_finished)
 	else:
 		var intro: Array[String] = _to_string_array(_day_data.get("intro", []))
 		if not intro.is_empty():
 			_start_dialogue("", "", intro)
+			_dialogue_after = _on_day_intro_finished
+		else:
+			_save_game()
+
+
+## Новый день фиксируется после вступления. Если приложение закроется
+## во время VN, сохранится предыдущий checkpoint и вступление не потеряется.
+func _on_day_intro_finished(_result: Dictionary = {}) -> void:
 	_save_game()
 
 
