@@ -105,6 +105,11 @@ const NADEZHDA_WAKE: Vector2 = Vector2(1900.0, 5020.0)
 const GUSHCHIN_WAKE: Vector2 = Vector2(2030.0, 5000.0)
 
 
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST and not _finished and _hud != null and not _hud.is_report_open():
+		_save_game()
+
+
 func _ready() -> void:
 	SettingsScript.load_settings()
 	SettingsScript.apply()
@@ -650,6 +655,8 @@ func _on_pause_exit_to_menu() -> void:
 
 
 func _on_pause_quit() -> void:
+	if not _finished and _hud != null and not _hud.is_report_open():
+		_save_game()
 	if is_inside_tree():
 		get_tree().paused = false
 		get_tree().quit()
