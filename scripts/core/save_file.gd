@@ -8,6 +8,8 @@ extends RefCounted
 ## «продолжать нечего».
 
 const PATH: String = "user://save.json"
+const TEMP_PATH: String = "user://save.json.tmp"
+const BACKUP_PATH: String = "user://save.json.bak"
 const VERSION: int = 1
 const MAX_DAY: int = 7
 const L: GDScript = preload("res://scripts/game/layout.gd")
@@ -22,10 +24,9 @@ static func exists() -> bool:
 static func read() -> Dictionary:
 	# Если процесс завершился между переносом старого файла и установкой
 	# нового, восстанавливаем предыдущую целую копию.
-	const backup_path: String = "user://save.json.bak"
-	if not FileAccess.file_exists(PATH) and FileAccess.file_exists(backup_path):
+	if not FileAccess.file_exists(PATH) and FileAccess.file_exists(BACKUP_PATH):
 		var restore_error: Error = DirAccess.rename_absolute(
-			ProjectSettings.globalize_path(backup_path),
+			ProjectSettings.globalize_path(BACKUP_PATH),
 			ProjectSettings.globalize_path(PATH)
 		)
 		if restore_error != OK:
@@ -48,9 +49,7 @@ static func read() -> Dictionary:
 static func write(data: Dictionary) -> bool:
 	# Не перезаписываем единственный рабочий файл напрямую: при аварийном
 	# завершении процесса сохранение останется либо старым, либо новым.
-	const temp_path: String = "user://save.json.tmp"
-	const backup_path: String = "user://save.json.bak"
-	var file: FileAccess = FileAccess.open(temp_path, FileAccess.WRITE)
+	var file: FileAccess = FileAccess.open(TEMP_PATH, FileAccess.WRITE)
 	if file == null:
 		return false
 	file.store_string(JSON.stringify(data))
@@ -58,12 +57,12 @@ static func write(data: Dictionary) -> bool:
 	var write_error: Error = file.get_error()
 	file.close()
 	if write_error != OK:
-		_remove_file(temp_path)
+		_remove_file(TEMP_PATH)
 		return false
 
 	var save_abs: String = ProjectSettings.globalize_path(PATH)
-	var temp_abs: String = ProjectSettings.globalize_path(temp_path)
-	var backup_abs: String = ProjectSettings.globalize_path(backup_path)
+	var temp_abs: String = ProjectSettings.globalize_path(TEMP_PATH)
+	var backup_abs: String = ProjectSettings.globalize_path(BACKUP_PATH)
 	if FileAccess.file_exists(PATH):
 		_remove_file(backup_path)
 		var backup_error: Error = DirAccess.rename_absolute(save_abs, backup_abs)
@@ -74,7 +73,7 @@ static func write(data: Dictionary) -> bool:
 	var commit_error: Error = DirAccess.rename_absolute(temp_abs, save_abs)
 	if commit_error != OK:
 		# Если новый файл не удалось поставить на место, возвращаем предыдущий.
-		if FileAccess.file_exists(backup_path):
+		if FileAccess.file_exists(BACKUP_PATH):
 			DirAccess.rename_absolute(backup_abs, save_abs)
 		_remove_file(temp_path)
 		return false
