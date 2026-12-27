@@ -140,6 +140,8 @@ static func _validate(raw: Dictionary) -> Dictionary:
 	out["delivered"] = clampi(_number(raw.get("delivered", 0), 0), 0, 3)
 	out["carrying"] = clampi(_number(raw.get("carrying", 0), 0), 0, 3)
 	out["minutes"] = clampi(_number(raw.get("minutes", 0), 0), 0, 23 * 60 + 50)
+	out["clock_real"] = clampf(_decimal(raw.get("clock_real", 0.0), 0.0), 0.0, 7.999999)
+	out["idle_time"] = clampf(_decimal(raw.get("idle_time", 0.0), 0.0), 0.0, 44.999999)
 	out["notes"] = _strings(raw.get("notes", []))
 	out["used"] = _strings(raw.get("used", []))
 	out["taken"] = _strings(raw.get("taken", []))
@@ -164,6 +166,12 @@ static func _is_number(value: Variant) -> bool:
 static func _number(value: Variant, fallback: int) -> int:
 	if _is_number(value):
 		return int(value)
+	return fallback
+
+
+static func _decimal(value: Variant, fallback: float) -> float:
+	if _is_number(value):
+		return float(value)
 	return fallback
 
 
