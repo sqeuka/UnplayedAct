@@ -89,8 +89,11 @@ static func _remove_file(path: String) -> void:
 
 ## Удалить сохранение (новая игра, конец смены).
 static func clear() -> void:
-	if FileAccess.file_exists(PATH):
-		DirAccess.remove_absolute(ProjectSettings.globalize_path(PATH))
+	# Новая игра/завершение прохождения должны убрать всю транзакцию.
+	# Иначе read() может восстановить старый .bak после удаления основного файла.
+	_remove_file(PATH)
+	_remove_file(TEMP_PATH)
+	_remove_file(BACKUP_PATH)
 
 
 ## Строка для главного меню: «День 2 · 24 ДЕКАБРЯ · 10:42».
