@@ -886,7 +886,8 @@ func _after_progress() -> void:
 		if _delivered_boxes >= OBJECTIVE_TOTAL and _stage < 3:
 			_stage = 3
 		_apply_stage_activities()
-	# Завершённая смена не сохраняется: после отчёта предлагается новая.
+	# Состояние смены сохраняется и на последнем действии; checkpoint нужен,
+	# пока отчёт не закрыт и следующий день фактически не начат.
 	if not _finished:
 		_save_game()
 	_refresh_hud()
