@@ -70,6 +70,7 @@ func _run() -> void:
 		"notes": ["test-note"],
 		"used": [],
 		"taken": [],
+		"npc_state": {"Pavel": {"position": [120.0, 240.0], "station_index": 2, "walking": true}},
 		"state": {
 			"flags": {"trust_marina": 3},
 			"evidence": ["TEST-EVIDENCE"],
@@ -84,6 +85,7 @@ func _run() -> void:
 	_check(int(loaded.get("minutes", 0)) == 742, "время сохраняется")
 	_check(is_equal_approx(float(loaded.get("clock_real", -1.0)), 7.25), "дробная часть игрового таймера сохраняется")
 	_check(is_equal_approx(float(loaded.get("idle_time", -1.0)), 12.5), "таймер простоя сохраняется")
+	_check((loaded.get("npc_state", {}) as Dictionary).get("Pavel", {}).get("station_index", -1) == 2, "снимок NPC сохраняется и читается")
 	_check((loaded.get("state", {}) as Dictionary).get("evidence", []).has("TEST-EVIDENCE"), "улики сохраняются")
 	_check(not FileAccess.file_exists("user://save.json.tmp"), "временный файл удалён после commit")
 	_check(not FileAccess.file_exists("user://save.json.bak"), "резервный файл удалён после commit")
