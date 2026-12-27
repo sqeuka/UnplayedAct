@@ -64,10 +64,10 @@ static func write(data: Dictionary) -> bool:
 	var temp_abs: String = ProjectSettings.globalize_path(TEMP_PATH)
 	var backup_abs: String = ProjectSettings.globalize_path(BACKUP_PATH)
 	if FileAccess.file_exists(PATH):
-		_remove_file(backup_path)
+		_remove_file(BACKUP_PATH)
 		var backup_error: Error = DirAccess.rename_absolute(save_abs, backup_abs)
 		if backup_error != OK:
-			_remove_file(temp_path)
+			_remove_file(TEMP_PATH)
 			return false
 
 	var commit_error: Error = DirAccess.rename_absolute(temp_abs, save_abs)
@@ -75,10 +75,10 @@ static func write(data: Dictionary) -> bool:
 		# Если новый файл не удалось поставить на место, возвращаем предыдущий.
 		if FileAccess.file_exists(BACKUP_PATH):
 			DirAccess.rename_absolute(backup_abs, save_abs)
-		_remove_file(temp_path)
+		_remove_file(TEMP_PATH)
 		return false
 
-	_remove_file(backup_path)
+	_remove_file(BACKUP_PATH)
 	return true
 
 
