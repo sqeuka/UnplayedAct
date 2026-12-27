@@ -261,17 +261,45 @@ func _run() -> void:
 	main._clock_real = 7.5
 	main._idle_time = 12.0
 	main._autosave_time = 4.9
+	var npc_probe: UANPC = null
+	for candidate in main._npcs:
+		if candidate != null and candidate.is_day_active() and candidate.route.size() >= 2:
+			npc_probe = candidate
+			break
+	check(npc_probe != null, "на дне 2 есть активный NPC с маршрутом для проверки")
+	if npc_probe != null:
+		npc_probe.position = Vector2(2600.0, 3000.0)
+		npc_probe._station_index = 1
+		npc_probe._walking = true
+		npc_probe._held = false
+		npc_probe._target_pos = Vector2(2800.0, 3200.0)
+		npc_probe._timer = 5.5
+		npc_probe._talk_count = 4
+		npc_probe.sync_visual()
 	main._process(0.2)
 	var live_save: Dictionary = UASaveFile.read()
 	var live_pos: Array = live_save.get("player", [])
 	check(live_pos.size() >= 2 and is_equal_approx(float(live_pos[0]), 2200.0) and is_equal_approx(float(live_pos[1]), 3000.0), "периодическое автосохранение фиксирует позицию игрока")
 	check(is_equal_approx(float(live_save.get("clock_real", -1.0)), 7.7), "автосохранение фиксирует дробную часть игрового времени")
 	check(is_equal_approx(float(live_save.get("idle_time", -1.0)), 12.2), "автосохранение фиксирует накопитель простоя")
+	var npc_saved: Dictionary = live_save.get("npc_state", {})
+	check(npc_probe != null and npc_saved.has(npc_probe.name), "автосохранение содержит состояние активного NPC")
+	if npc_probe != null:
+		npc_probe.position = Vector2(100.0, 100.0)
+		npc_probe._station_index = 0
+		npc_probe._walking = false
+		npc_probe._target_pos = Vector2.ZERO
+		npc_probe._talk_count = 0
 	main._player.position = Vector2(100.0, 100.0)
 	main._clock_real = 0.0
 	main._idle_time = 0.0
 	check(main._load_game(), "сохранённое состояние можно восстановить без перезапуска сцены")
 	check(main._player.position.is_equal_approx(Vector2(2200.0, 3000.0)), "загрузка возвращает последнюю сохранённую позицию")
+	if npc_probe != null:
+		check(npc_probe.position.is_equal_approx(Vector2(2600.0, 3000.0)), "загрузка возвращает позицию NPC")
+		check(npc_probe._station_index == 1 and npc_probe._walking, "загрузка возвращает станцию и состояние движения NPC")
+		check(npc_probe._target_pos.is_equal_approx(Vector2(2800.0, 3200.0)), "загрузка возвращает цель маршрута NPC")
+		check(npc_probe._talk_count == 4, "загрузка возвращает счётчик реплик NPC")
 	var day_item_after_load: UAInteractable = main._find_item("DA07Lists")
 	check(day_item_after_load != null and day_item_after_load.used, "состояние динамического предмета восстанавливается после пересоздания объектов дня")
 	check(is_equal_approx(main._clock_real, 7.7) and is_equal_approx(main._idle_time, 12.2), "загрузка возвращает оба дробных таймера")
