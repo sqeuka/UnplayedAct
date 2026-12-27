@@ -899,6 +899,9 @@ func _end_day() -> void:
 		_hud.set_journal_open(false)
 	_finished = true
 	_report_mode = "day"
+	# Отчёт — безопасная точка выхода: фиксируем завершённый день,
+	# включая последствия финальной сцены/погони, до показа UI.
+	_save_game()
 	var lines: Array[String] = []
 	lines.append("Норинский муниципальный театр · %s" % StoryScript.date_label(_day))
 	lines.append("День %d · %s" % [_day, StoryScript.title(_day)])
