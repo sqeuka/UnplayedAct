@@ -344,6 +344,62 @@ func pick_line(_repeated: bool) -> String:
 	return lines[index]
 
 
+## Снимок динамического состояния для автосохранения.
+## Маршрут остаётся каноническим в Cast; сохраняем только текущую позицию и фазу.
+func snapshot_runtime_state() -> Dictionary:
+	return {
+		"position": [position.x, position.y],
+		"station_index": _station_index,
+		"walking": _walking,
+		"timer": _timer,
+		"target": [_target_pos.x, _target_pos.y],
+		"held": _held,
+		"activity": activity_override,
+		"work_clock": _work_clock,
+		"work_tick": _work_tick,
+		"bark_timer": _bark_timer,
+		"talk_count": _talk_count,
+		"last_bark": _last_bark,
+	}
+
+
+## Восстановить NPC после пересоздания дневного состояния.
+## Активность дня и маршрут берутся из канона; динамическая фаза — из сохранения.
+func restore_runtime_state(data: Dictionary) -> void:
+	if not _day_active:
+		return
+	var raw_position: Variant = data.get("position", [])
+	if raw_position is Array and (raw_position as Array).size() >= 2:
+		var px: Variant = (raw_position as Array)[0]
+		var py: Variant = (raw_position as Array)[1]
+		if (px is int or px is float) and (py is int or py is float):
+			position = Vector2(float(px), float(py))
+	var raw_target: Variant = data.get("target", [])
+	if raw_target is Array and (raw_target as Array).size() >= 2:
+		var tx: Variant = (raw_target as Array)[0]
+		var ty: Variant = (raw_target as Array)[1]
+		if (tx is int or tx is float) and (ty is int or ty is float):
+			_target_pos = Vector2(float(tx), float(ty))
+	_station_index = clampi(int(data.get("station_index", 0)), 0, maxi(route.size() - 1, 0))
+	_walking = bool(data.get("walking", false)) and not route.is_empty()
+	_held = bool(data.get("held", false))
+	_escort_mode = false
+	_escort_waiting = false
+	_escort_points.clear()
+	_escort_index = 0
+	_timer = clampf(float(data.get("timer", 0.0)), 0.0, 3600.0)
+	activity_override = str(data.get("activity", ""))
+	_work_clock = maxf(float(data.get("work_clock", 0.0)), 0.0)
+	_work_tick = clampf(float(data.get("work_tick", 2.0)), 0.05, 60.0)
+	_bark_timer = clampf(float(data.get("bark_timer", bark_interval)), 0.0, 3600.0)
+	_talk_count = maxi(int(data.get("talk_count", 0)), 0)
+	_last_bark = int(data.get("last_bark", -1))
+	sync_visual()
+	_refresh_activity_label()
+	if _walking:
+		_update_facing(_target_pos - position)
+
+
 ## Сброс к началу смены: снова на первой станции, подписи и фокус чистые.
 func reset_state() -> void:
 	super.reset_state()
