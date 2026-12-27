@@ -274,6 +274,8 @@ func _run() -> void:
 	check(main._player.position == main.WAKE_SPOT, "Егор очнулся у тамбура (Y)")
 	check(main._state.has_evidence("INCIDENT-24"), "INCIDENT-24")
 	check(main._hud.is_report_open(), "отчёт дня 2")
+	check(UASaveFile.read().get("day", 0) == 2, "отчёт дня 2 имеет checkpoint текущего дня")
+	check(bool((UASaveFile.read().get("state", {}) as Dictionary).get("flags", {}).get("chase_done", false)), "checkpoint отчёта сохраняет результат погони")
 	close_report()
 	await create_timer(2.4).timeout
 	print("== 4. Дни 3–6 ==")
