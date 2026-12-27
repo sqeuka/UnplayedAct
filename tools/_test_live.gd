@@ -256,7 +256,9 @@ func _run() -> void:
 	var day_item_before_save: UAInteractable = main._find_item("DA07Lists")
 	check(day_item_before_save != null, "динамический предмет дня создан до сохранения")
 	if day_item_before_save != null:
-		day_item_before_save.used = true
+		check(not day_item_before_save.used, "новый динамический документ ещё не отмечен")
+		day_item_before_save.mark_used()
+		check(day_item_before_save.used, "динамический документ отмечается после изучения")
 	main._minutes = 9 * 60 + 15
 	main._clock_real = 7.5
 	main._idle_time = 12.0
@@ -278,6 +280,8 @@ func _run() -> void:
 		npc_probe.sync_visual()
 	main._process(0.2)
 	var live_save: Dictionary = UASaveFile.read()
+	var saved_used: Array = live_save.get("used", [])
+	check(saved_used.has("DA07Lists"), "автосохранение включает использованный динамический документ")
 	var live_pos: Array = live_save.get("player", [])
 	check(live_pos.size() >= 2 and is_equal_approx(float(live_pos[0]), 2200.0) and is_equal_approx(float(live_pos[1]), 3000.0), "периодическое автосохранение фиксирует позицию игрока")
 	check(is_equal_approx(float(live_save.get("clock_real", -1.0)), 7.7), "автосохранение фиксирует дробную часть игрового времени")
