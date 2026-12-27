@@ -64,6 +64,8 @@ func _run() -> void:
 		"delivered": 1,
 		"carrying": 0,
 		"minutes": 742,
+		"clock_real": 7.25,
+		"idle_time": 12.5,
 		"player": [1200.0, 2400.0],
 		"notes": ["test-note"],
 		"used": [],
@@ -80,6 +82,8 @@ func _run() -> void:
 	_check(not loaded.is_empty(), "сохранение читается обратно")
 	_check(int(loaded.get("day", 0)) == 3, "день сохраняется")
 	_check(int(loaded.get("minutes", 0)) == 742, "время сохраняется")
+	_check(is_equal_approx(float(loaded.get("clock_real", -1.0)), 7.25), "дробная часть игрового таймера сохраняется")
+	_check(is_equal_approx(float(loaded.get("idle_time", -1.0)), 12.5), "таймер простоя сохраняется")
 	_check((loaded.get("state", {}) as Dictionary).get("evidence", []).has("TEST-EVIDENCE"), "улики сохраняются")
 	_check(not FileAccess.file_exists("user://save.json.tmp"), "временный файл удалён после commit")
 	_check(not FileAccess.file_exists("user://save.json.bak"), "резервный файл удалён после commit")
