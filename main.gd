@@ -996,7 +996,7 @@ func _npc_runtime_states() -> Dictionary:
 	for npc in _npcs:
 		if npc == null or not npc.is_day_active():
 			continue
-		snapshots[npc.name] = npc.snapshot_runtime_state()
+		snapshots[str(npc.name)] = npc.snapshot_runtime_state()
 	return snapshots
 
 
@@ -1007,7 +1007,7 @@ func _restore_npc_runtime_states(raw: Variant) -> void:
 	for npc in _npcs:
 		if npc == null or not npc.is_day_active():
 			continue
-		var snapshot: Variant = snapshots.get(npc.name, null)
+		var snapshot: Variant = snapshots.get(str(npc.name), null)
 		if snapshot is Dictionary:
 			npc.restore_runtime_state(snapshot)
 
